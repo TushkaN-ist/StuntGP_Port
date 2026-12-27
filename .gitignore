@@ -1,0 +1,34 @@
+# Локальные инструменты и результаты сборки
+/tools/emsdk/
+/SGP_PSP/.tools/
+/SGP_PSP/out/
+/SGP_Vita/out/
+/SGP_Vita/source/build/
+/SGP_Web/build/
+/SGP_Web/out/
+__pycache__/
+*.pyc
+*.log
+
+# Данные игры и профиль игрока
+/wads/
+/meshdata/
+/graphics24/
+/game/
+/sound/
+/Config/
+/Setup/
+/save/
+/*.cfg
+/*.CFG
+/*.ini
+
+# Локальные настройки
+/.vs/
+/.vscode/
+/.idea/
+/.roo/
+.env
+.env.*
+Thumbs.db
+.DS_Store

@@ -1,0 +1,4 @@
+# Keep the original line endings of imported sources and build scripts.
+* -text
+*.png binary
+*.PNG binary
