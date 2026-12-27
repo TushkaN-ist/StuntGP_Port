@@ -1,0 +1,117 @@
+/* Browser controls stay outside the WebGL framebuffer. */
+#display{--safe-l:max(12px,env(safe-area-inset-left));--safe-r:max(12px,env(safe-area-inset-right));--safe-b:max(12px,env(safe-area-inset-bottom))}
+#display:fullscreen{box-shadow:none}
+#instructions dl{display:grid;grid-template-columns:42% 1fr}
+#instructions dt,#instructions dd{border-top:1px solid #34353d;line-height:1.35;padding:9px 0}
+#instructions dd:last-child{border-bottom:0}
+#instructions dd{font-weight:550}
+#instructions p{line-height:1.45}
+#keys{max-width:96vw;overscroll-behavior:contain}
+[data-input=keyboard]:not([data-scene=drive]) canvas{cursor:pointer}
+.shortcut button{
+  min-width:28px;min-height:28px;padding:0 7px;border-radius:5px;
+  background:#22242a;border:1px solid #3b3d45;border-bottom-width:2px;color:#f0f0f4;
+  font:600 13px "Segoe UI",system-ui
+}
+.shortcut button:hover,.shortcut button:focus-visible{color:var(--accent);border-color:#b07f35}
+.shortcut button:active{background:#ffbc37;color:#18181c}
+[data-input=touch] footer{display:none}
+[data-input=touch] #display,[data-input=touch] button{-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.float{z-index:2;right:var(--safe-r);top:max(6px,env(safe-area-inset-top))}
+#quickHelp,#quickSound{display:none}
+.touch{
+  --d:clamp(44px,min(7.6vw,14dvh),72px);
+  --gap:clamp(5px,1vw,12px);
+  position:absolute;inset:0;pointer-events:none;color:white;
+}
+.touch button{
+  margin:0;padding:0;pointer-events:auto;
+  border:1px solid #ffffff73;
+  box-shadow:inset 0 1px 0 #ffffff17,0 3px 9px #08080b40;
+  background:#101421bd;color:white;touch-action:none;border-radius:16px;
+  min-height:44px;min-width:44px;font-size:clamp(11px,1.65vw,14px);
+  font-weight:650;gap:3px;line-height:1.1;
+}
+.touch button.hot{color:#241906;background:#ffbc37e6;border-color:#fff2bda6}
+.touch button.held{background:#ffde8a;color:#271c0c;box-shadow:0 0 0 3px #ffd36a77 inset}
+.touch button.hot.held{background:#fff1cb}
+.touch svg{width:calc(var(--d)*.46);height:calc(var(--d)*.46);stroke-width:2.2;pointer-events:none}
+[data-key=left] svg{transform:rotate(-90deg)}
+[data-key=right] svg{transform:rotate(90deg)}
+[data-key=down] svg{transform:rotate(180deg)}
+.dpad,.choices,.pedals,.actions,.steer,.tools{position:absolute;display:flex;gap:var(--gap);align-items:center}
+.dpad,.choices{bottom:var(--safe-b)}
+.dpad{left:var(--safe-l);display:grid;grid-template-columns:repeat(3,var(--d));gap:4px}
+.dpad button{height:var(--d);border-radius:14px}
+.dpad [data-key=up]{grid-column:2}
+.dpad [data-key=left]{grid-column:1}
+.dpad [data-key=left],.dpad [data-key=right]{transform:translateY(-28%)}
+.dpad svg,.steer svg{width:68%;height:68%;stroke-width:2.8}
+.choices{right:var(--safe-r)}
+.choices button{flex-direction:column;height:calc(var(--d)*1.12);width:calc(var(--d)*1.18)}
+.choices .hot{width:calc(var(--d)*1.35);height:calc(var(--d)*1.35);font-size:15px}
+.steer,.pedals{bottom:max(var(--safe-b),20%)}
+.steer{left:var(--safe-l);gap:4px}
+.steer button{width:calc(var(--d)*1.25);height:calc(var(--d)*1.29)}
+.steer [data-key=left]{border-radius:50% 12px 12px 50%}
+.steer [data-key=right]{border-radius:12px 50% 50% 12px}
+.pedals,.actions{right:var(--safe-r)}
+.pedals button,.actions button{flex-direction:column}
+.pedals button{height:calc(var(--d)*1.35);width:calc(var(--d)*1.26)}
+.pedals .hot{height:calc(var(--d)*1.54);width:calc(var(--d)*1.4);font-size:16px}
+.pedals svg{stroke-width:2.7}
+.actions{bottom:calc(max(var(--safe-b),20%) + var(--d)*1.54 + var(--gap))}
+.actions button{width:calc(var(--d)*1.18);height:calc(var(--d)*1.03)}
+.actions [data-key=shift]{width:calc(var(--d)*1.4)}
+.actions [data-key=boost] svg{color:#ffcb54;fill:currentColor}
+.actions [data-key=boost].held svg{color:inherit}
+.tools{left:50%;transform:translateX(-50%);bottom:var(--safe-b)}
+.tools button{width:clamp(44px,var(--d),52px);height:clamp(44px,var(--d),52px);border-radius:50%}
+.tools [data-key=pause] svg{stroke-width:3.3}
+.tools .leave.held{animation:leaving 1s linear forwards}
+@keyframes leaving{from{box-shadow:0 0 0 0 #ff724d}to{box-shadow:0 0 0 6px #ff724d;background:#ff724d}}
+@media(max-width:980px){
+  .shortcut{gap:12px}
+  footer small{display:none}
+}
+@media(max-width:690px){.shortcut{font-size:12px;gap:8px}.shortcut span{gap:3px}kbd{min-width:19px;padding:0 4px}}
+@media(max-width:590px){footer .shortcut span:nth-child(n+4){display:none}}
+@media(orientation:portrait){
+  [data-input=touch] main{width:100%;max-width:960px;padding-bottom:min(40dvh,290px)}
+  [data-input=touch] header{padding:0 10px}
+  .touch{--d:clamp(44px,13vw,74px);--gap:clamp(5px,1.6vw,12px);top:100%;height:min(40dvh,290px)}
+  .touch button{background:#252833;border-color:#444953}
+  .dpad,.choices{bottom:22%}
+  .choices{flex-direction:column-reverse}
+  .choices button,.choices .hot{width:calc(var(--d)*1.72);height:calc(var(--d)*1.12)}
+  .steer,.pedals{bottom:10%}
+  .actions{bottom:calc(10% + var(--d)*1.54 + var(--gap))}
+  .tools{top:12px;bottom:auto}
+  #display:fullscreen .touch{top:calc(50% + 28.333vw - min(20dvh,145px))}
+  [data-input=touch] #display:fullscreen canvas{transform:translateY(max(-20dvh,-145px))}
+  [data-input=touch] #display:fullscreen .float{top:var(--safe-b)}
+  [data-input=touch] #display:fullscreen #quickHelp,[data-input=touch] #display:fullscreen #quickSound{display:flex}
+}
+@media(orientation:landscape){
+  [data-input=touch] main{width:100vw}
+  [data-input=touch] #display,[data-input=touch] canvas{height:100dvh}
+  [data-input=touch] header{display:none}
+  [data-input=touch] .float{display:flex;opacity:.82}
+  [data-input=touch] #quickHelp,[data-input=touch] #quickSound{display:flex}
+  [data-input=touch] .float button{width:44px;height:44px}
+  [data-input=touch][data-scene=drive] .float{top:auto;bottom:var(--safe-b);right:auto;left:max(10vw,50vw - 76dvh);opacity:.68}
+  [data-input=touch][data-scene=drive] #quickHelp{display:none}
+  .tools{left:var(--safe-l);transform:none;bottom:calc(23% + var(--d)*1.54 + var(--gap))}
+  .steer,.pedals{bottom:23%}
+  .actions{bottom:calc(23% + var(--d)*1.54 + var(--gap))}
+}
+@media(orientation:landscape) and (max-height:350px){
+  .touch{--d:44px}
+  .tools,.actions{bottom:calc(23% + var(--d)*1.54 + var(--gap))}
+}
+@media(max-width:375px){
+  .mark{font-size:16px}
+  #instructions{font-size:13px}
+  #keys{padding:14px}
+  .touch{--d:44px}
+}

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111216">
+<title>Stunt GP · Web</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23121316'/%3E%3Cpath d='M3 25L10 7h5L8 25zM11 25l7-18h5l-7 18z' fill='%23ffb927'/%3E%3Cpath d='M19 25l7-18h4l-7 18z' fill='%23fb5645'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--accent:#ffbe35;--dim:#b1b2bb;--edge:#303136}
+body{margin:0;background:#101115;color:#f8f8fb;font:15px/1.35 "Segoe UI",system-ui,sans-serif;user-select:none;min-height:100vh;min-height:100dvh;display:grid;place-items:center}
+main{width:min(calc(100vw - 56px), calc((100dvh - 146px)*480/272),1440px)}
+header,footer,.group,button,.mark,.shortcut{display:flex;align-items:center}
+header,footer{justify-content:space-between}
+header{height:64px}
+.mark{font:italic 1000 24px/1 "Arial Black",system-ui;letter-spacing:-1.6px;transform:skew(-6deg)}
+.mark b{color:var(--accent);margin-left:5px;font-weight:1000}
+.mark:before{content:"";width:6px;height:19px;background:#ff5145;box-shadow:9px 0 #ff8e31,18px 0 var(--accent);transform:skew(-16deg);margin:0 29px 0 4px}
+.group{gap:10px}
+button{color:inherit;font:inherit;font-weight:550;cursor:pointer;background:transparent;border:0;padding:9px;justify-content:center;gap:8px;touch-action:manipulation;border-radius:6px}
+button:hover,button:focus-visible{background:#27282e;color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#help{font-size:14px}
+#scale{background:#1b1c21;color:var(--dim);font:500 13px "Segoe UI",system-ui;border:1px solid var(--edge);padding:6px;border-radius:6px;cursor:pointer}
+#scale:hover,#scale:focus-visible{color:var(--accent)}
+@media(max-width:425px){#scale{font-size:12px;padding:4px}header .mark:before{display:none}}
+@media(max-width:360px){header .mark{font-size:14px}header button{padding:6px}}
+#display{position:relative;background:black;isolation:isolate;box-shadow:0 14px 42px #0005;outline:1px solid #ffffff16;touch-action:none}
+canvas{display:block;width:100%;height:auto;aspect-ratio:480/272;object-fit:contain;outline:0}
+#display:fullscreen{width:100%;height:100%;display:grid;place-items:center}
+#display:fullscreen canvas{width:100%;height:100%;min-height:0}
+#display:fullscreen .float{display:flex}
+.float{display:none;position:absolute;top:10px;right:10px;background:#0e1016a8;border-radius:6px;opacity:.2;transition:opacity .2s}
+.float:hover,.float:focus-within{opacity:1}
+#loading{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;gap:18px;background:#17191e;z-index:4}
+#status{color:#e3e3eb;padding:0 14px;text-align:center;max-width:520px}
+progress{appearance:none;width:min(56%,330px);height:5px;accent-color:var(--accent);border:0;background:#383940}
+progress::-webkit-progress-bar{background:#383940}progress::-webkit-progress-value{background:var(--accent)}
+#again{padding:9px 24px;background:var(--accent);color:#17191e}
+footer{height:62px;font-size:13px;color:var(--dim);gap:10px}
+.shortcut{gap:22px;flex-wrap:wrap}
+.shortcut span{display:inline-flex;align-items:center;gap:5px}
+kbd{font:600 12px/21px "Segoe UI",system-ui;min-width:24px;padding:0 6px;text-align:center;display:inline-block;color:#f0f0f4;background:#22242a;border:1px solid #3b3d45;border-bottom-width:2px;border-radius:4px}
+small{font:600 12px/18px Consolas,monospace;letter-spacing:1px;color:#92939e;white-space:nowrap}
+#warning{font-size:13px;color:var(--accent)}
+dialog{background:#1b1c22;color:white;width:min(420px,95vw);max-height:92dvh;border:1px solid #42434b;border-radius:12px;padding:20px 24px 24px;box-shadow:0 20px 56px #0007}
+dialog::backdrop{background:#08090ccc}
+h2{font-size:21px;margin:0}
+dl{margin:16px 0 0}
+dt,dd{line-height:32px;margin:0;padding:4px 0}
+dt{float:left;color:#c6c7d0}
+dd{text-align:right;border-top:1px solid #34353d}
+dd:last-child{border-bottom:1px solid #34353d}
+dialog p{margin:14px 0 0;color:#c6c7d0;font-size:14px}
+[hidden]{display:none!important}
+@media(max-height:560px) and (orientation:landscape){
+ main{width:min(calc(100vw - 16px), calc((100dvh - 50px)*480/272))}
+ header{height:48px}footer{display:none}
+}
+@media(max-width:850px){
+ main{width:min(100vw,calc((100dvh - 105px)*480/272))}
+ header,footer{padding:0 10px;height:50px}
+ .mark{font-size:19px}.group{gap:2px}#help span,small{display:none}
+ .shortcut{gap:10px}
+}
+</style>
+<link rel="stylesheet" href="input.css">
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="keyboard" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"/></symbol>
+  <symbol id="pad" viewBox="0 0 24 24"><path d="M7 6h10c3 0 4 4 5 10 0 3-2 4-4 2l-3-3H9l-3 3c-2 2-4 1-4-2C3 10 4 6 7 6ZM6 11h4m-2-2v4m7-1h.1m2.5-2h.1"/></symbol>
+  <symbol id="finger" viewBox="0 0 24 24"><path d="M7 11V5a2 2 0 0 1 4 0v7-3a2 2 0 0 1 4 0v3-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 3 1l-1 6-3 3H9l-6-7a2 2 0 0 1 3-3l1 1z"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24"><path d="M10 5 3 12l7 7M3 12h12a5 5 0 0 1 5 5v1"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol>
+  <symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="reset" viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1 7"/></symbol>
+  <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="exit" viewBox="0 0 24 24"><path d="M11 4H4v16h7m-2-8h12m-5-5 5 5-5 5"/></symbol>
+  <symbol id="gas" viewBox="0 0 24 24"><path d="M5 12l7-7 7 7M5 19l7-7 7 7"/></symbol>
+  <symbol id="brake" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/></symbol>
+  <symbol id="shift" viewBox="0 0 24 24"><path d="M5 5v14m7-14v14m7-14v7H5"/></symbol>
+  <symbol id="stunt" viewBox="0 0 24 24"><path d="M6 8a8 8 0 1 1-1 8m-3-5 3 5 5-3M8 8l4-4 4 4"/></symbol>
+  <symbol id="boost" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-13h-8z"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5m0-4v.4"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="expandIcon" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+</svg>
+<main>
+<header>
+  <div class="mark" lang="en">STUNT <b>GP</b></div>
+  <div class="group">
+    <select id="scale" aria-label="Разрешение игры" title="Смена разрешения перезапустит игру">
+      <option value="1">1× · 960×544</option>
+      <option value="2" selected>2× · 1920×1088</option>
+      <option value="3">3× · 2880×1632</option>
+      <option value="4">4× · 3840×2176</option>
+    </select>
+    <button id="help" title="Управление" aria-label="Управление"><svg viewBox="0 0 24 24"><use href="#keyboard"/></svg><span>Управление</span></button>
+    <button id="sound" title="Выключить звук (M)" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8a6 6 0 010 8M19 5a10 10 0 010 14"/></svg></button>
+    <button id="full" title="На весь экран (F)" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+  </div>
+</header>
+<section id="display" aria-label="Игра">
+  <canvas id="canvas" width="960" height="544" tabindex="0" aria-label="Stunt GP"></canvas>
+  <div id="loading"><span role="status" id="status">Загрузка игры…</span><progress id="progress"></progress><button id="again" hidden>Запустить заново</button></div>
+  <div class="float">
+    <button id="quickHelp" aria-label="Управление"><svg viewBox="0 0 24 24"><use href="#info"/></svg></button>
+    <button id="quickSound" aria-label="Звук"><svg viewBox="0 0 24 24"><use href="#speaker"/></svg></button>
+    <button id="expand" aria-label="Переключить полный экран"><svg viewBox="0 0 24 24"><use href="#expandIcon"/></svg></button>
+  </div>
+  <div class="touch" id="touch" hidden>
+    <div id="navigation">
+      <div class="dpad">
+        <button data-key="up" aria-label="Вверх"><svg><use href="#chevron"/></svg></button>
+        <button data-key="left" aria-label="Влево"><svg><use href="#chevron"/></svg></button>
+        <button data-key="down" aria-label="Вниз"><svg><use href="#chevron"/></svg></button>
+        <button data-key="right" aria-label="Вправо"><svg><use href="#chevron"/></svg></button>
+      </div>
+      <div class="choices">
+        <button data-key="back"><svg><use href="#back"/></svg>Назад</button>
+        <button class="hot" data-key="ok"><svg><use href="#tick"/></svg>ОК</button>
+      </div>
+    </div>
+    <div id="driving" hidden>
+      <div class="tools">
+        <button data-key="camera" aria-label="Камера"><svg><use href="#camera"/></svg></button>
+        <button data-key="reset" aria-label="Вернуть на трассу"><svg><use href="#reset"/></svg></button>
+        <button data-key="pause" aria-label="Пауза"><svg><use href="#pauseIcon"/></svg></button>
+      </div>
+      <div class="steer">
+        <button data-key="left" aria-label="Руль влево"><svg><use href="#chevron"/></svg></button>
+        <button data-key="right" aria-label="Руль вправо"><svg><use href="#chevron"/></svg></button>
+      </div>
+      <div class="pedals">
+        <button data-key="brake"><svg><use href="#brake"/></svg>Тормоз</button>
+        <button class="hot" data-key="gas"><svg><use href="#gas"/></svg>Газ</button>
+      </div>
+      <div class="actions">
+        <button data-key="shift" hidden><svg><use href="#shift"/></svg>Передача</button>
+        <button data-key="stunt"><svg><use href="#stunt"/></svg>Трюк</button>
+        <button data-key="boost"><svg><use href="#boost"/></svg>Турбо</button>
+      </div>
+    </div>
+  </div>
+  <dialog id="keys">
+    <div class="group" style="justify-content:space-between"><h2>Управление</h2><button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+    <div id="instructions"></div>
+  </dialog>
+</section>
+<footer>
+  <div class="shortcut" id="menuBar"></div>
+  <div class="shortcut" id="raceBar" hidden></div>
+  <small>WEB 01.67</small>
+</footer>
+<div id="warning" role="alert" hidden>Браузер запретил доступ к сохранениям. Прогресс останется только до закрытия страницы.</div>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const canvas=byId('canvas'), screenBox=byId('display'), keys=byId('keys');
+const resolution=byId('scale');
+const scaleParam=new URL(location.href).searchParams.get('scale');
+const renderScale=/^[1-4]$/.test(scaleParam)?Number(scaleParam):2;
+resolution.value=String(renderScale);
+resolution.onchange=()=>{
+  if(ready&&!gameOver&&!confirm('Смена разрешения перезапустит игру. Продолжить?')){
+    resolution.value=String(renderScale);canvas.focus();return;
+  }
+  const url=new URL(location.href);
+  url.searchParams.set('scale',resolution.value);
+  location.replace(url);
+};
+let muted=false, ready=false, gameOver=false, lastMessage='';
+function resumeAudio(){Module.unlockAudio?.()}
+function sound(){
+  muted=!muted;
+  Module.muteAudio?.(muted);
+  byId('waves').setAttribute('d',muted?'M16 9l6 6m0-6l-6 6':'M16 8a6 6 0 010 8M19 5a10 10 0 010 14');
+  byId('sound').setAttribute('aria-pressed',String(!muted));
+  byId('quickSound').querySelector('use').setAttribute('href',muted?'#silent':'#speaker');
+  byId('sound').title=(muted?'Включить':'Выключить')+' звук (M)';
+  canvas.focus();
+}
+async function full(){
+  try{
+    if(document.fullscreenElement) await document.exitFullscreen();
+    else await screenBox.requestFullscreen();
+    canvas.focus();
+  }catch{byId('full').title='Браузер не поддерживает полный экран'}
+}
+function end(message){
+  gameOver=true;byId('touch').hidden=true;clearButtons();
+  byId('loading').hidden=false;
+  byId('status').textContent=message;
+  byId('progress').hidden=true;
+  byId('again').hidden=false;
+  Module.muteAudio?.(true);
+}
+byId('again').onclick=()=>location.reload();
+byId('quickSound').onclick=byId('sound').onclick=sound;
+byId('expand').onclick=byId('full').onclick=full;
+byId('quickHelp').onclick=byId('help').onclick=()=>{clearButtons();keys.showModal()};
+byId('close').onclick=()=>keys.close();
+keys.onclose=()=>canvas.focus();
+keys.addEventListener('click',e=>{if(e.target===keys)keys.close()});
+screenBox.oncontextmenu=e=>e.preventDefault();
+canvas.addEventListener('webglcontextlost',()=>end('Потеряно соединение с WebGL. Перезапустите игру.'));
+var Module={
+  canvas, renderScale,
+  frameReady(){
+    if(!ready&&!gameOver){
+      ready=true;byId('loading').hidden=true;canvas.focus({preventScroll:true});
+      Module.muteAudio?.(muted);refreshInput();
+    }
+  },
+  setStatus(msg){
+    const progress=msg.match(/(\d+)\/(\d+)/);
+    if(progress){
+      byId('progress').max=Number(progress[2]);
+      byId('progress').value=Number(progress[1]);
+    }
+  },
+  storageUnavailable(){byId('warning').hidden=false},
+  printErr(message){
+    if(/^(gl matfile:|gl gfxroot format in:|menu-boot:|gl replace_primary:)/.test(message))return;
+    console.warn(message);
+  },
+  print(message){
+    console.log(message);
+    if(message.startsWith('FAILED')&&message.trim()!=='FAILED net')end('Ошибка игры. '+lastMessage);
+    else lastMessage=message;
+  },
+  onGameExit(){if(!gameOver)end('Игра завершена')},
+  onAbort(){end('Не удалось запустить игру. Проверьте поддержку WebGL 2 и WebAssembly.')}
+};
+</script>
+<script src="input.js"></script>
+<script>
+if(location.protocol==='file:')end('Запустите Play.cmd или откройте игру через HTTP-сервер.');
+else{
+  const script=document.createElement('script');
+  script.src='game.js';script.onerror=()=>end('Не удалось загрузить game.js');
+  document.body.appendChild(script);
+}
+</script>
+</body>
+</html>
