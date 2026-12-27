@@ -1,0 +1,128 @@
+../src/vita_pthread_stubs.cpp
+../src/borrowed_material_name.cpp ../src/camera_path.cpp ../src/contact_ai_stunts.cpp ../src/contact_ai_stunt_config.cpp ../src/contact_bootstrap.cpp ../src/contact_particle_allocator.cpp ../src/contact_player.cpp ../src/contact_rail.cpp ../src/contact_rail_emission.cpp ../src/contact_rail_projection.cpp ../src/contact_rail_particles.cpp ../src/contact_vehicle_particles.cpp
+../src/contact_takeoff_particles.cpp ../src/contact_load_particles.cpp ../src/contact_landing_particles.cpp ../src/contact_tire_particles.cpp ../src/contact_surface_particles.cpp ../src/decoded_track_splines.cpp ../src/gpu_world_mode.cpp ../src/host_graphics_settings.cpp ../src/host_graphics_menu_model.cpp ../src/host_menu_arrow.cpp ../src/host_presentation_tags.cpp ../src/material_texture_replacement.cpp
+../src/contact_engine_particles.cpp ../src/host_profiler.cpp ../src/host_parallel.cpp ../src/host_wide_layout.cpp ../src/host_wide_menu.cpp ../src/impact_particle_lifetime.cpp ../src/live_scene_geometry.cpp ../src/menu_directinput_acquisition.cpp ../src/model_anchor_adapter.cpp ../src/pcm_wave.cpp ../src/playable_driver.cpp ../src/source_platform_archive_release.cpp
+../src/effect_particle_lifetime.cpp ../src/host_texture_upscale.cpp ../src/contact_particle_cast.cpp ../src/menu_input_producer.cpp ../src/model_resources.cpp ../src/playable_menu_input.cpp ../src/playable_menu_input_session.cpp ../src/polygon_submission_capacity.cpp ../src/source_rail_reset.cpp ../src/session_effect_resources_session.cpp ../src/retail_tick_clock.cpp
+../src/effect_particle_sprites.cpp ../src/host_texture_disk_cache.cpp ../src/polygon_command_capture.cpp ../src/polygon_device_context.cpp ../src/polygon_submission.cpp ../src/polygon_submission_capture.cpp ../src/race_overlay_textures.cpp ../src/race_session_lifecycle.cpp ../src/source_scene_reset_prefix.cpp ../src/source_screen_base.cpp ../src/source_world_buffer_binding.cpp ../src/source_random_seed.cpp
+../src/host_texture_processing.cpp ../src/menu_keyboard_acquisition.cpp ../src/race_session_vehicle_tick.cpp ../src/race_session_music.cpp ../src/source_track_splines.cpp ../src/source_music_period_owner.cpp ../src/source_polygon_vertex_clip.cpp
+../src/race_session.cpp
+../src/race_session_platform.cpp
+../src/source_polygon_indexed.cpp ../src/source_polygon_packet_pools.cpp ../src/source_screen_allocation.cpp ../src/source_spatial_light_allocation.cpp ../src/source_clip_vertex_alias.cpp ../src/source_clip_initialization.cpp ../src/source_clip_packet_codec.cpp ../src/source_level_script_load.cpp ../src/source_car_script.cpp ../src/source_script_search.cpp ../src/source_rolling_demo.cpp ../src/source_level_asset_requests.cpp
+../src/source_main_page_navigation.cpp ../src/source_menu_text_navigation.cpp ../src/source_single_page_navigation.cpp ../src/source_mode2_route.cpp ../src/source_sprite_scene.cpp ../src/source_sprite_allocations.cpp ../src/source_menu_camera_geometry.cpp ../src/source_cold_camera_initialization.cpp ../src/source_camera_spline.cpp ../src/source_renderer_reset.cpp ../src/source_renderer_bootstrap.cpp ../src/source_camera_frame_consumers.cpp
+../src/source_selection_page_navigation.cpp ../src/source_camera_mode7.cpp ../src/source_world_polygon_clipping.cpp ../src/source_impact_particle_update.cpp ../src/source_world_strip.cpp ../src/source_race_hud_draw.cpp ../src/source_race_scene_small_children.cpp ../src/source_scene_crt_power.cpp ../src/source_vehicle_reset_parameters.cpp ../src/race_session_iteration.cpp ../src/retail_hud_fraction.cpp
+../src/source_camera_ground_query.cpp ../src/source_race_view_stage.cpp ../src/source_track_collision.cpp ../src/race_session_menu.cpp ../src/race_session_pause.cpp ../src/race_session_pause_restart.cpp ../src/race_session_vehicle_world.cpp ../src/resource_material_registry.cpp ../src/host_load_timeline.cpp ../src/retail_audio_driver.cpp ../src/vehicle_audio.cpp ../src/retail_audio_startup.cpp
+../src/source_camera_dispatch.cpp
+../src/source_vehicle_strip_producer.cpp ../src/retail_audio_maintenance.cpp
+../src/source_vehicle_update_dispatch.cpp ../src/source_race_ring_render.cpp ../src/host_wide_race_view.cpp ../src/race_session_world_tick.cpp ../src/retail_campaign_presentation.cpp ../src/vehicle_challenge_progression.cpp ../src/retail_csv.cpp ../src/retail_pause_menu_rows.cpp
+../src/source_vehicle_draw_graph.cpp ../src/vehicle_ai.cpp ../src/retail_cold_start.cpp ../src/retail_device_setup.cpp ../src/retail_font_resources.cpp ../src/retail_frontend_font_metrics.cpp ../src/retail_frontend_initialization.cpp ../src/retail_frontend_descriptors.cpp ../src/retail_frontend_clip.cpp ../src/retail_frontend_launch.cpp ../src/retail_game_text.cpp ../src/retail_level_curves.cpp
+../src/source_vehicle_draw_presentation.cpp ../src/vehicle_ai_automatic.cpp ../src/retail_championship.cpp ../src/retail_frame_border.cpp ../src/retail_frontend_language_selection.cpp ../src/retail_frontend_state.cpp ../src/retail_hud_layout_preparation.cpp ../src/retail_hud_lifetime.cpp ../src/retail_loading_tables.cpp
+../src/vehicle_ai_rival.cpp ../src/retail_demo_tail.cpp ../src/retail_frontend_page_pool.cpp ../src/source_replay_compress.cpp ../src/retail_gameplay_configuration.cpp ../src/retail_level.cpp ../src/retail_level_overrides.cpp ../src/retail_loading_frame.cpp ../src/retail_material_filesystem.cpp ../src/retail_material_reload.cpp ../src/retail_model_draw_queue.cpp ../src/vehicle_normal_progression.cpp
+../src/assets.cpp
+../src/audio_environment.cpp ../src/audio_stream_playback.cpp ../src/retail_audio_catalog_startup.cpp
+../src/retail_audio_initialize.cpp ../src/retail_camera_vehicle.cpp ../src/retail_campaign_data.cpp ../src/retail_campaign_launch.cpp ../src/retail_color_tables.cpp ../src/retail_frontend_clock.cpp
+../src/retail_camera.cpp ../src/retail_level_lighting.cpp ../src/retail_level_selection.cpp ../src/source_sprite_packet_writer.cpp ../src/retail_normal_race_lifecycle.cpp ../src/retail_pause_age_fade.cpp ../src/retail_pause_frame.cpp ../src/retail_pause_hud.cpp ../src/retail_pause_input.cpp ../src/retail_pause_lifecycle.cpp ../src/retail_pause_music.cpp ../src/retail_pause_toggle.cpp
+../src/retail_camera_frame.cpp
+../src/retail_camera_spline.cpp ../src/retail_loading_quads.cpp ../src/retail_pause_gate.cpp
+../src/retail_camera_mounted.cpp
+../src/retail_camera_initialization.cpp ../src/retail_race_status_text.cpp ../src/retail_replay.cpp ../src/retail_time_trial.cpp ../src/retail_time_trial_tick.cpp ../src/retail_track_geometry_animation.cpp ../src/retail_track_part_preparation.cpp ../src/retail_trail_packets.cpp ../src/retail_trail_profiles.cpp ../src/vehicle_config.cpp ../src/vehicle_stunt.cpp ../src/retail_vehicle_strip_draw.cpp
+../src/retail_camera_lifecycle.cpp ../src/retail_race_hud_submission.cpp ../src/retail_text_submission.cpp ../src/source_trail_packet_writer.cpp ../src/retail_ui_line.cpp ../src/vehicle_score.cpp ../src/vehicle_air_tick.cpp ../src/source_pmd_bootstrap_anchors.cpp ../src/retail_loading_update.cpp
+../src/camera_race_start.cpp ../src/retail_results_submission.cpp ../src/vehicle_stunt_awards.cpp ../src/retail_vehicle_bootstrap.cpp ../src/vehicle_dynamics_tick.cpp ../src/retail_vehicle_load.cpp ../src/retail_vehicle_presentation_frame.cpp ../src/vehicle_reset.cpp ../src/vehicle_reset_tick.cpp ../src/vehicle_restart.cpp ../src/retail_vehicle_storage.cpp ../src/retail_vehicle_strip.cpp
+../src/retail_camera_transform.cpp ../src/retail_score_popup.cpp ../src/vehicle_tick.cpp ../src/vehicle_tick_input.cpp ../src/vehicle_tick_routes.cpp ../src/vehicle_progression.cpp ../src/vehicle_prestart_progression.cpp ../src/vehicle_wake.cpp ../src/retail_world.cpp ../src/retail_world_background_models.cpp ../src/retail_world_frame_producer.cpp ../src/retail_world_globals.cpp
+../src/retail_lighting.cpp ../src/vehicle_tick_composition.cpp ../src/retail_world_lit_model_producer.cpp ../src/retail_world_material_loading.cpp ../src/retail_world_materials.cpp ../src/retail_world_model_detail.cpp ../src/retail_world_model_lists.cpp ../src/retail_world_polygon_frame.cpp ../src/retail_world_polygon_producer.cpp ../src/retail_world_sprite_model.cpp ../src/session_outer_demo.cpp ../src/source_frontend_packed_word.cpp
+../src/retail_light_effects.cpp ../src/retail_spline.cpp ../src/retail_world_model_producer.cpp ../src/retail_world_polygons.cpp ../src/retail_world_sprite_producer.cpp ../src/retail_world_strip_producer.cpp ../src/retail_world_track_base.cpp ../src/scene_resources.cpp ../src/source_pmd_request_load.cpp ../src/score_popup_lifetime.cpp ../src/session_effect_resources.cpp ../src/session_outer_capture.cpp
+../src/retail_model_matrices.cpp ../src/retail_track_normal_allocation.cpp ../src/retail_world_track_parts.cpp ../src/source_outer_scheduler.cpp ../src/session_outer_results.cpp ../src/session_outer_frame_services.cpp ../src/session_outer_frontend_frame_services.cpp ../src/session_outer_source_bindings.cpp ../src/session_window_input.cpp ../src/session_world_fonts.cpp ../src/session_world_join.cpp ../src/session_world_materials.cpp
+../src/retail_pause_menu.cpp
+../src/retail_pause_meter.cpp ../src/retail_persistence.cpp ../src/host_wide_overlay.cpp
+../src/retail_polygon_submission.cpp
+../src/retail_quad_submission.cpp
+../src/retail_race.cpp ../src/retail_vehicle_load_selection.cpp ../src/retail_vehicle_tuning.cpp ../src/retail_race_initialization.cpp ../src/retail_race_prepare.cpp ../src/retail_race_start.cpp
+../src/retail_race_grid.cpp ../src/retail_track_part_initialization.cpp ../src/source_session_material_entry.cpp ../src/source_session_font_entry.cpp ../src/source_session_material_count.cpp ../src/source_next_scene_materials.cpp ../src/source_next_scene_fonts.cpp ../src/source_next_scene_storage.cpp ../src/source_frontend_material_entry.cpp ../src/source_menu_material_context.cpp ../src/source_next_scene_adapters.cpp ../src/source_menu_material_roots.cpp
+../src/retail_race_hud.cpp ../src/retail_vehicle_anchors.cpp ../src/displayed_recipe_export.cpp ../src/world_join_sha256.cpp ../src/world_join_sidecar.cpp ../src/source_input_session.cpp ../src/playable_camera.cpp ../src/light_gamma_d3d12.cpp ../src/renderer_loading_surfaces.cpp ../src/race_application_polygon_backend.cpp ../src/source_allocation_bank.cpp ../src/source_music_volume_literal.cpp
+../src/retail_replay_controls.cpp ../src/retail_replay_decode.cpp ../src/retail_replay_dynamics.cpp
+../src/retail_replay_playback.cpp ../src/retail_scene_entity_presentation.cpp ../src/retail_scene_transition.cpp ../src/retail_screen_polygon_submission.cpp ../src/retail_screen_polygons.cpp ../src/retail_time_trial_lifecycle.cpp
+../src/retail_trail_render.cpp ../src/source_application_literals.cpp ../src/source_script_path_formatter.cpp ../src/source_window_literals.cpp ../src/source_application_crt_error.cpp ../src/source_crt_os_error.cpp ../src/source_crt_os_error_table.cpp ../src/source_texture_override_literals.cpp ../src/source_model_catalog_literals.cpp ../src/source_graphics_root_literals.cpp ../src/source_audio_default_device_session.cpp
+../src/vehicle.cpp ../src/source_transient_material_names.cpp ../src/source_camera_literals.cpp ../src/source_frontend_csv_literals.cpp ../src/source_audio_catalog_load.cpp ../src/source_audio_catalog_load_platform.cpp ../src/source_audio_cooperative.cpp ../src/source_audio_cooperative_platform.cpp ../src/source_audio_default_device.cpp ../src/source_audio_enumeration.cpp ../src/source_audio_enumeration_session.cpp ../src/source_audio_initialization_tail.cpp
+../src/retail_viewport.cpp ../src/source_audio_listener_acquisition.cpp ../src/source_audio_listener_acquisition_platform.cpp ../src/source_audio_listener_native_configuration.cpp ../src/source_audio_listener_native_configuration_platform.cpp ../src/source_audio_primary.cpp ../src/source_audio_primary_format.cpp ../src/source_audio_primary_format_platform.cpp ../src/source_audio_primary_platform.cpp ../src/source_audio_sample_creator.cpp ../src/source_audio_sample_load.cpp ../src/source_boot_config.cpp
+../src/retail_world_local_camera.cpp ../src/source_boot_config_files.cpp ../src/source_archive_release.cpp ../src/source_boot_config_native.cpp ../src/source_boot_config_session.cpp ../src/source_car_key_formatter.cpp ../src/source_car_selection.cpp ../src/source_cold_audio.cpp ../src/source_cold_audio_input.cpp ../src/source_cold_initialize.cpp ../src/source_cold_language.cpp ../src/source_cold_language_input.cpp
+../src/retail_world_model_lighting.cpp ../src/source_cold_language_session.cpp ../src/source_cold_time.cpp ../src/source_cold_time_session.cpp ../src/source_frontend_catalog.cpp ../src/retail_frontend_language.cpp
+../src/retail_world_model_visibility.cpp ../src/source_game_text_file_session.cpp ../src/source_level_overrides.cpp ../src/source_level_kind_compare.cpp ../src/source_material_files.cpp ../src/source_frontend_texture_replacement.cpp ../src/source_menu_command_consumption.cpp ../src/source_menu_command_queue.cpp ../src/source_menu_feedback.cpp ../src/source_menu_apply_options.cpp ../src/source_menu_frame.cpp ../src/source_menu_fill.cpp
+../src/retail_world_spatial_producer.cpp ../src/source_level_setting_helpers_session.cpp ../src/source_menu_input.cpp ../src/source_menu_navigation_binding.cpp ../src/source_menu_navigation.cpp ../src/source_menu_page_selection.cpp ../src/source_menu_update.cpp ../src/source_title_draw.cpp ../src/source_title_page.cpp ../src/retail_campaign_score_page.cpp ../src/retail_frontend_results.cpp ../src/source_start_mode2.cpp
+../src/retail_world_view_prefix.cpp ../src/source_menu_draw_children.cpp ../src/source_selection_data.cpp ../src/source_audio_options_page.cpp ../src/source_menu_language_binding.cpp ../src/source_demo_race.cpp ../src/source_multi_page.cpp ../src/source_catalog_page.cpp ../src/source_replay_selected.cpp ../src/source_time_trial_save.cpp ../src/source_multiplayer_exhibition.cpp ../src/source_player_assignment_page.cpp
+../src/session_outer_frame.cpp
+../src/session_scene_frame.cpp
+../src/session_world_frame.cpp
+../src/session_world_geometry.cpp
+../src/session_world_submission.cpp
+../src/gl/gl_api.cpp
+../src/gl/polygon_gl.cpp
+../src/gl/polygon_reference.cpp
+../src/gl/polygon_reproject_gl.cpp
+../src/gl/renderer_gl.cpp
+../src/gl/material_gl.cpp
+../src/gl/gl_neutral_stubs.cpp
+../src/race_application.cpp
+../src/gl/gl_runtime_adapter.cpp
+../src/source_vehicle_clear.cpp
+../src/source_frontend_resource_memory.cpp ../src/source_game_text_file.cpp ../src/source_input_cold_init.cpp ../src/source_input_cold_init_session.cpp ../src/source_input_dispatch.cpp ../src/source_input_storage.cpp
+../src/source_level_settings.cpp
+../src/source_menu_page_draw.cpp ../src/source_main_page.cpp ../src/source_selection_page_draw.cpp ../src/source_setup_page.cpp ../src/source_multiplayer_tournament.cpp ../src/source_tournament_options.cpp ../src/source_credits_page.cpp ../src/source_text_splash_page.cpp ../src/source_bmp_splash_page.cpp ../src/source_modify_port.cpp ../src/source_options_page.cpp ../src/source_save_card_storage.cpp
+../src/source_menu_text.cpp ../src/source_save_page_draw.cpp ../src/source_language_page.cpp ../src/source_control_configuration_pages.cpp ../src/host_graphics_page.cpp ../src/source_save_page.cpp ../src/source_frontend_csv_lower.cpp ../src/source_frontend_csv_float.cpp ../src/source_audio_shutdown.cpp ../src/source_menu_music.cpp ../src/source_audio_region.cpp
+../src/source_menu_widget_draw.cpp ../src/source_records_pages.cpp ../src/source_time_trial_launch.cpp ../src/source_campaign_score_page.cpp ../src/source_video_options_page.cpp ../src/source_decimal_conversion.cpp ../src/source_frontend_csv_startup.cpp ../src/source_frontend_initialization.cpp ../src/source_frontend_csv_models.cpp ../src/source_frontend_csv_window.cpp ../src/source_vehicle_bootstrap.cpp ../src/source_music_buffer_size.cpp
+../src/source_unlock_page.cpp ../src/source_time_trial_phases.cpp ../src/source_normal_race_initialize.cpp ../src/source_race_config_receivers.cpp ../src/source_score_factory.cpp ../src/source_race_lifecycle.cpp ../src/source_numeric_control.cpp
+../src/source_replay_decompress.cpp ../src/source_multiplayer_score_page.cpp ../src/source_initial_grid.cpp ../src/source_music_calls.cpp ../src/source_menu_sample_native.cpp ../src/source_menu_audio_maintenance.cpp ../src/source_music_initialization.cpp ../src/source_music_levels.cpp ../src/source_music_open.cpp ../src/source_music_request.cpp ../src/source_music_timer_entry_prefix.cpp ../src/source_music_wave_open.cpp
+../src/source_time_trial_mode.cpp ../src/source_select_team_page.cpp ../src/source_trial_start.cpp ../src/source_music_periodic.cpp ../src/source_score_popup_update.cpp ../src/source_audio_device_adapter.cpp ../src/source_pmd_material_base.cpp ../src/source_pmd_material_loading.cpp ../src/source_pmd_spline.cpp ../src/source_request_search.cpp ../src/source_screen_transport.cpp ../src/source_rolling_demo_formatter_session.cpp
+../src/source_enter_name_page.cpp ../src/source_vehicle_particles.cpp ../src/source_scene_reset_composition.cpp ../src/source_script_number.cpp ../src/source_selected_script.cpp ../src/source_time_trial_selection.cpp ../src/source_track_replay.cpp ../src/source_race_level_script.cpp ../src/source_world_span.cpp ../src/source_world_track_view.cpp ../src/gpu_world_track.cpp ../src/vehicle_configuration_identity.cpp
+../src/source_scene_uv.cpp ../src/source_arcade_score_page.cpp ../src/track_contact.cpp ../src/contact_config.cpp ../src/track_part_animation.cpp ../src/spline_resolution.cpp
+../src/source_championship_mode.cpp ../src/source_modify_page.cpp ../src/contact_response.cpp ../src/source_pmd_track_phase.cpp ../src/source_pmd_brake_lights.cpp ../src/source_pmd_route_lights.cpp
+../src/source_campaign_mode.cpp ../src/source_track_geometry_animation.cpp ../src/source_pmd_vehicle_pose.cpp ../src/vehicle_trails.cpp ../src/world_model_draw.cpp ../src/world_packet_join.cpp ../src/gpu_world_submission.cpp ../src/retail_loading_presentation.cpp ../src/retail_loading_sequence.cpp ../src/source_application_display_shutdown.cpp ../src/source_audio_enumeration_vita.cpp
+../src/source_stunt_challenge_mode.cpp ../src/source_world_frame_consumers.cpp ../src/track_collision.cpp ../src/source_pmd_speed_trail.cpp ../src/source_application_display_mode.cpp ../src/source_application_shutdown.cpp
+../src/source_challenge_launch.cpp ../src/source_cold_vehicle_state.cpp ../src/contact_effects.cpp ../src/source_pmd_launch.cpp ../src/new_host_d3d12_application_surfaces.cpp ../src/source_application_entry.cpp ../src/source_application_final_shutdown.cpp ../src/source_application_menu_composition.cpp ../src/source_application_menu_services.cpp ../src/source_application_surface_registry.cpp ../src/source_scene_indexed_base.cpp ../src/source_scene_packet_bases.cpp
+../src/source_campaign_slot_page.cpp ../src/source_pmd_model.cpp ../src/contact_surface.cpp ../src/source_pmd_pair_trails.cpp ../src/source_application_surface_creation.cpp ../src/source_application_surfaces.cpp ../src/source_application_surfaces_late_bound.cpp ../src/source_application_window_messages.cpp ../src/source_application_window_start_d3d12.cpp ../src/source_atof_bounded.cpp ../src/source_cold_menu_scene_services.cpp ../src/source_cold_scene_resources.cpp
+../src/source_select_tree_page.cpp ../src/contact_solver.cpp ../src/source_application_core.cpp ../src/source_cold_scene_startup.cpp ../src/source_host_counter_win32.cpp
+../src/source_campaign_menu_page.cpp ../src/contact_sphere_cast.cpp ../src/source_camera_startup.cpp ../src/source_cold_scene_tail.cpp ../src/source_configuration_file.cpp ../src/source_core_race_draw.cpp ../src/source_core_race_update.cpp ../src/source_gameplay_configuration.cpp ../src/source_menu_presentation_lifecycle.cpp ../src/source_menu_shutdown.cpp ../src/source_native_vehicle_update.cpp ../src/source_scene_keyboard_prefix.cpp
+../src/source_frontend_csv.cpp ../src/vehicle_shadow.cpp ../src/source_main_menu_children.cpp ../src/source_menu_presentation_backend.cpp ../src/source_save_native_persistence.cpp ../src/source_scene_resource_prefix.cpp ../src/source_scene_resource_reset.cpp ../src/source_score_configuration.cpp ../src/source_texture_motion.cpp ../src/source_track_contact_pointers.cpp ../src/source_version_session.cpp ../src/world_join_options.cpp
+../src/source_model_resource_preparation.cpp ../src/contact_cast.cpp ../src/source_world_submission.cpp ../src/source_outer_counter_vita.cpp ../src/host_frame_trace_vita.cpp ../src/persistence_file_service_vita.cpp ../src/source_numeric_win64_vita.cpp ../src/source_viewport_win64_vita.cpp ../src/source_music_windows_runtime_vita.cpp ../src/source_frontend_material_binding.cpp ../src/source_crt_file_flush.cpp ../src/source_crt_close.cpp
+../src/source_vehicle_clone.cpp
+../src/source_world_lighting.cpp ../src/vehicle_trail_render.cpp ../src/source_crt_descriptor_io.cpp ../src/source_crt_read.cpp ../src/source_crt_buffer.cpp ../src/source_crt_stream_acquire.cpp ../src/source_crt_binary_open.cpp ../src/source_crt_fread.cpp ../src/source_crt_fwrite.cpp ../src/source_menu_crt_exit.cpp ../src/host_frame_phase.cpp ../src/source_d3d12_device_production.cpp
+../src/source_world_spatial_emission.cpp ../src/source_track_part_initialization.cpp ../src/source_crt_startup_io.cpp ../src/source_application_clock_port.cpp ../src/source_arcade_score_port.cpp ../src/source_bmp_splash_port.cpp ../src/source_camera_store_port.cpp ../src/source_campaign_score_port.cpp ../src/source_catalog_draw_port.cpp ../src/source_cold_vehicle_state_port.cpp ../src/source_core_race_demo_port.cpp ../src/source_enter_name_port.cpp
+../src/source_world_track_vertices.cpp ../src/source_audio_region_port.cpp ../src/source_gameplay_scale_port.cpp ../src/source_language_draw_port.cpp ../src/source_level_settings_port.cpp ../src/source_menu_fill_port.cpp ../src/source_menu_option_fild_port.cpp ../src/source_menu_widget_y_port.cpp ../src/source_model_strength_port.cpp ../src/source_native_crt_fpu_port.cpp ../src/source_race_config_port.cpp ../src/source_records_draw_port.cpp
+../src/vehicle_draw_pose.cpp ../src/source_pmd_vehicle_draw.cpp ../src/vehicle_ground_stunts.cpp ../src/vehicle_model_basis.cpp ../src/vehicle_model_detail.cpp ../src/vehicle_model_effects.cpp
+../src/vehicle_model_pose.cpp ../src/vehicle_model_prepare.cpp ../src/vehicle_presentation.cpp ../src/vehicle_segments.cpp ../src/vehicle_shadow_draw.cpp ../src/vehicle_skid_strip.cpp
+../src/source_world_draw_seeding.cpp ../src/source_impact_particle_update_port.cpp ../src/source_music_buffer_size_port.cpp ../src/source_replay_normalize_port.cpp ../src/source_scene_crt_power_port.cpp ../src/source_scene_uv_port.cpp ../src/source_select_team_port.cpp ../src/source_selection_draw_port.cpp ../src/source_title_y_port.cpp ../src/source_trail_packet_writer_port.cpp ../src/source_unlock_draw_port.cpp ../src/source_vehicle_bootstrap_port.cpp
+../src/source_cold_frontend_assets.cpp
+../src/source_cold_scene_lights.cpp ../src/source_numeric_port.cpp ../src/source_vehicle_draw_graph_port.cpp
+../src/source_core_race_draw_remaining.cpp ../src/source_part_vertices_port.cpp ../src/source_race_scene_small_children_port.cpp
+../src/source_native_crt.cpp
+../src/source_race_pause_results_draw.cpp ../src/source_race_hud_draw_port.cpp
+../src/gl/gl_context_vita.cpp
+../src/gl/vita_overlay.cpp
+../src/gl/main_vita.cpp
+../src/vita_ring_bridge.cpp
+../src/vita_hud_bridge.cpp
+../src/vita_asm_aliases.cpp
+../src/vita_input.cpp
+../src/vita_counter.cpp
+../src/vita_audio.cpp
+../src/vita_win32_platform_stubs.cpp
+../src/vita_effects.cpp
+../src/vita_menu_input.cpp
+../src/gl/vita_game_menu.cpp
+../src/gl/vita_vertex_worker.cpp
+../src/vita_menu_clock.cpp
+../src/source_music_disk_installed.cpp
+../src/source_race_lifecycle_port.cpp
+../src/source_race_ring_render_port.cpp
+../src/source_race_view_stage_port.cpp ../src/source_score_popup_port.cpp
+../src/source_ring_x87_port.cpp
+../src/source_scene_lights_port.cpp ../src/source_sprite_packet_port.cpp
+../src/source_texture_motion_port.cpp
+../src/source_track_vertices_port.cpp
+../src/source_vehicle_draw_presentation_port.cpp
+../src/source_vehicle_strip_producer_port.cpp
+../src/source_vehicle_update_dispatch_port.cpp
+../src/source_world_lighting_port.cpp
+../src/source_world_submission_port.cpp
+../src/vita_net.cpp
+../src/vita_net_snapshot.cpp
+../src/vita_net_link.cpp
+../src/vita_net_menu.cpp
