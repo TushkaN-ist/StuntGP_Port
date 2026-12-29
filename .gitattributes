@@ -2,3 +2,5 @@
 * -text
 *.png binary
 *.PNG binary
+/releases/*/*.vpk binary export-ignore
+/releases/*/*.zip binary export-ignore

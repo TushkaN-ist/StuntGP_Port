@@ -1,23 +1,16 @@
-# StuntGP Port
+# Stunt GP for PS Vita and PSP
 
-Выберите платформу командой `git switch Vita`, `git switch PSP` или `git switch Web`. Команды сборки выполняются из корня репозитория.
+## Latest release · [v1.67](https://github.com/TushkaN-ist/StuntGP_Port/releases/tag/v1.67)
 
-| Ветка | Команда | Что получится |
+Choose your platform and follow the [installation instructions](releases/v1.67/README.md). You need the game files from your own PC copy of Stunt GP. The downloads do not include game data or music.
+
+| Platform | Download | Installation |
 |---|---|---|
-| `Vita` | `python -B SGP_Vita/build.py --game-only` | VPK без игровых данных |
-| `PSP` | `python -B SGP_PSP/build.py play` | EBOOT.PBP |
-| `Web` | `python -B SGP_Web/build.py --package` | Локальный сайт и ZIP с игровыми данными |
+| PS Vita and PlayStation TV | [StuntGP-Vita-v1.67.vpk](https://github.com/TushkaN-ist/StuntGP_Port/releases/download/v1.67/StuntGP-Vita-v1.67.vpk) | Install the VPK and copy the game data to `ux0:/data/StuntGP/retail/`. |
+| PSP | [StuntGP-PSP-v1.67.zip](https://github.com/TushkaN-ist/StuntGP_Port/releases/download/v1.67/StuntGP-PSP-v1.67.zip) | Extract the ZIP to the root of the Memory Stick and copy the game data to `PSP/GAME/SGPPLAY/retail/`. |
 
-В каждой ветке есть инструкция в папке соответствующей платформы. Общий сетевой сервер находится в `SGP_PSP/relay.py`. Ветка Web также содержит используемые ею исходники движка в `SGP_Vita/source`. Для сборки Web переключаться на Vita не требуется.
+[Release files and checksums](releases/v1.67/) · [All releases](https://github.com/TushkaN-ist/StuntGP_Port/releases)
 
-## Инструменты и игровые данные
+## Branches
 
-Используйте Python 3.11 или новее. Для Vita нужен VitaSDK, для PSP — PSPDEV, для Web — Emscripten. В ветке Web доступен скрипт `tools/setup-emsdk.ps1`. При установленном Emscripten можно задать путь к SDK через `EMSDK`.
-
-Игровые ресурсы, установленные SDK, профили и результаты сборок исключены из Git. Для полной сборки используйте файлы своей установки игры.
-
-- **Vita** принимает путь к корню игры через `python -B SGP_Vita/build.py --retail "C:\Team17\SGP"`. Укажите свой путь к данным.
-- **PSP** для запуска и упаковки ожидает в корне репозитория `wads`, `meshdata` и `sound/Music`. Команда `python -B SGP_PSP/run.py play --build --package` создаёт архив для консоли.
-- **Web** для упаковки использует те же каталоги, а также `game`, `graphics24`, `GAME.CFG`, `detail.cfg` и `language.cfg`. Для проверки подготовки исходников без игровых данных выполните `python -B SGP_Web/build.py --stage`.
-
-Для обычной сборки PSP достаточно файлов ветки PSP. Скриптам обновления движка и таблиц PSP дополнительно нужен каталог `SGP_Vita/source` из ветки Vita.
+`main` contains the source code and packages for stable releases. Development continues on the [Vita](https://github.com/TushkaN-ist/StuntGP_Port/tree/Vita), [PSP](https://github.com/TushkaN-ist/StuntGP_Port/tree/PSP) and [Web](https://github.com/TushkaN-ist/StuntGP_Port/tree/Web) branches.
