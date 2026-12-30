@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -94,61 +94,61 @@ dialog p{margin:14px 0 0;color:#c6c7d0;font-size:14px}
 <header>
   <div class="mark" lang="en">STUNT <b>GP</b></div>
   <div class="group">
-    <select id="scale" aria-label="Разрешение игры" title="Смена разрешения перезапустит игру">
+    <select id="scale" aria-label="Game resolution" title="Changing resolution will restart the game">
       <option value="1">1× · 960×544</option>
       <option value="2" selected>2× · 1920×1088</option>
       <option value="3">3× · 2880×1632</option>
       <option value="4">4× · 3840×2176</option>
     </select>
-    <button id="help" title="Управление" aria-label="Управление"><svg viewBox="0 0 24 24"><use href="#keyboard"/></svg><span>Управление</span></button>
-    <button id="sound" title="Выключить звук (M)" aria-label="Звук" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8a6 6 0 010 8M19 5a10 10 0 010 14"/></svg></button>
-    <button id="full" title="На весь экран (F)" aria-label="На весь экран"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+    <button id="help" title="Controls" aria-label="Controls"><svg viewBox="0 0 24 24"><use href="#keyboard"/></svg><span>Controls</span></button>
+    <button id="sound" title="Mute (M)" aria-label="Sound" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8a6 6 0 010 8M19 5a10 10 0 010 14"/></svg></button>
+    <button id="full" title="Enter fullscreen (F)" aria-label="Enter fullscreen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
   </div>
 </header>
-<section id="display" aria-label="Игра">
+<section id="display" aria-label="Game">
   <canvas id="canvas" width="960" height="544" tabindex="0" aria-label="Stunt GP"></canvas>
-  <div id="loading"><span role="status" id="status">Загрузка игры…</span><progress id="progress"></progress><button id="again" hidden>Запустить заново</button></div>
+  <div id="loading"><span role="status" id="status">Loading game…</span><progress id="progress"></progress><button id="again" hidden>Restart</button></div>
   <div class="float">
-    <button id="quickHelp" aria-label="Управление"><svg viewBox="0 0 24 24"><use href="#info"/></svg></button>
-    <button id="quickSound" aria-label="Звук"><svg viewBox="0 0 24 24"><use href="#speaker"/></svg></button>
-    <button id="expand" aria-label="Переключить полный экран"><svg viewBox="0 0 24 24"><use href="#expandIcon"/></svg></button>
+    <button id="quickHelp" aria-label="Controls"><svg viewBox="0 0 24 24"><use href="#info"/></svg></button>
+    <button id="quickSound" aria-label="Sound"><svg viewBox="0 0 24 24"><use href="#speaker"/></svg></button>
+    <button id="expand" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><use href="#expandIcon"/></svg></button>
   </div>
   <div class="touch" id="touch" hidden>
     <div id="navigation">
       <div class="dpad">
-        <button data-key="up" aria-label="Вверх"><svg><use href="#chevron"/></svg></button>
-        <button data-key="left" aria-label="Влево"><svg><use href="#chevron"/></svg></button>
-        <button data-key="down" aria-label="Вниз"><svg><use href="#chevron"/></svg></button>
-        <button data-key="right" aria-label="Вправо"><svg><use href="#chevron"/></svg></button>
+        <button data-key="up" aria-label="Up"><svg><use href="#chevron"/></svg></button>
+        <button data-key="left" aria-label="Left"><svg><use href="#chevron"/></svg></button>
+        <button data-key="down" aria-label="Down"><svg><use href="#chevron"/></svg></button>
+        <button data-key="right" aria-label="Right"><svg><use href="#chevron"/></svg></button>
       </div>
       <div class="choices">
-        <button data-key="back"><svg><use href="#back"/></svg>Назад</button>
-        <button class="hot" data-key="ok"><svg><use href="#tick"/></svg>ОК</button>
+        <button data-key="back"><svg><use href="#back"/></svg>Back</button>
+        <button class="hot" data-key="ok"><svg><use href="#tick"/></svg>OK</button>
       </div>
     </div>
     <div id="driving" hidden>
       <div class="tools">
-        <button data-key="camera" aria-label="Камера"><svg><use href="#camera"/></svg></button>
-        <button data-key="reset" aria-label="Вернуть на трассу"><svg><use href="#reset"/></svg></button>
-        <button data-key="pause" aria-label="Пауза"><svg><use href="#pauseIcon"/></svg></button>
+        <button data-key="camera" aria-label="Change camera"><svg><use href="#camera"/></svg></button>
+        <button data-key="reset" aria-label="Reset car on track"><svg><use href="#reset"/></svg></button>
+        <button data-key="pause" aria-label="Pause"><svg><use href="#pauseIcon"/></svg></button>
       </div>
       <div class="steer">
-        <button data-key="left" aria-label="Руль влево"><svg><use href="#chevron"/></svg></button>
-        <button data-key="right" aria-label="Руль вправо"><svg><use href="#chevron"/></svg></button>
+        <button data-key="left" aria-label="Steer left"><svg><use href="#chevron"/></svg></button>
+        <button data-key="right" aria-label="Steer right"><svg><use href="#chevron"/></svg></button>
       </div>
       <div class="pedals">
-        <button data-key="brake"><svg><use href="#brake"/></svg>Тормоз</button>
-        <button class="hot" data-key="gas"><svg><use href="#gas"/></svg>Газ</button>
+        <button data-key="brake"><svg><use href="#brake"/></svg>Brake</button>
+        <button class="hot" data-key="gas"><svg><use href="#gas"/></svg>Gas</button>
       </div>
       <div class="actions">
-        <button data-key="shift" hidden><svg><use href="#shift"/></svg>Передача</button>
-        <button data-key="stunt"><svg><use href="#stunt"/></svg>Трюк</button>
-        <button data-key="boost"><svg><use href="#boost"/></svg>Турбо</button>
+        <button data-key="shift" hidden><svg><use href="#shift"/></svg>Shift</button>
+        <button data-key="stunt"><svg><use href="#stunt"/></svg>Stunt</button>
+        <button data-key="boost"><svg><use href="#boost"/></svg>Turbo</button>
       </div>
     </div>
   </div>
   <dialog id="keys">
-    <div class="group" style="justify-content:space-between"><h2>Управление</h2><button id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+    <div class="group" style="justify-content:space-between"><h2>Controls</h2><button id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
     <div id="instructions"></div>
   </dialog>
 </section>
@@ -157,7 +157,7 @@ dialog p{margin:14px 0 0;color:#c6c7d0;font-size:14px}
   <div class="shortcut" id="raceBar" hidden></div>
   <small>WEB 01.67</small>
 </footer>
-<div id="warning" role="alert" hidden>Браузер запретил доступ к сохранениям. Прогресс останется только до закрытия страницы.</div>
+<div id="warning" role="alert" hidden>Browser storage is unavailable. Progress will be lost when you close this tab.</div>
 </main>
 <script>
 'use strict';
@@ -168,7 +168,7 @@ const scaleParam=new URL(location.href).searchParams.get('scale');
 const renderScale=/^[1-4]$/.test(scaleParam)?Number(scaleParam):2;
 resolution.value=String(renderScale);
 resolution.onchange=()=>{
-  if(ready&&!gameOver&&!confirm('Смена разрешения перезапустит игру. Продолжить?')){
+  if(ready&&!gameOver&&!confirm('Changing resolution will restart the game. Continue?')){
     resolution.value=String(renderScale);canvas.focus();return;
   }
   const url=new URL(location.href);
@@ -183,7 +183,7 @@ function sound(){
   byId('waves').setAttribute('d',muted?'M16 9l6 6m0-6l-6 6':'M16 8a6 6 0 010 8M19 5a10 10 0 010 14');
   byId('sound').setAttribute('aria-pressed',String(!muted));
   byId('quickSound').querySelector('use').setAttribute('href',muted?'#silent':'#speaker');
-  byId('sound').title=(muted?'Включить':'Выключить')+' звук (M)';
+  byId('sound').title=(muted?'Unmute':'Mute')+' (M)';
   canvas.focus();
 }
 async function full(){
@@ -191,7 +191,7 @@ async function full(){
     if(document.fullscreenElement) await document.exitFullscreen();
     else await screenBox.requestFullscreen();
     canvas.focus();
-  }catch{byId('full').title='Браузер не поддерживает полный экран'}
+  }catch{byId('full').title='Fullscreen is unavailable in this browser'}
 }
 function end(message){
   gameOver=true;byId('touch').hidden=true;clearButtons();
@@ -209,7 +209,7 @@ byId('close').onclick=()=>keys.close();
 keys.onclose=()=>canvas.focus();
 keys.addEventListener('click',e=>{if(e.target===keys)keys.close()});
 screenBox.oncontextmenu=e=>e.preventDefault();
-canvas.addEventListener('webglcontextlost',()=>end('Потеряно соединение с WebGL. Перезапустите игру.'));
+canvas.addEventListener('webglcontextlost',()=>end('WebGL context lost. Restart the game.'));
 var Module={
   canvas, renderScale,
   frameReady(){
@@ -232,19 +232,19 @@ var Module={
   },
   print(message){
     console.log(message);
-    if(message.startsWith('FAILED')&&message.trim()!=='FAILED net')end('Ошибка игры. '+lastMessage);
+    if(message.startsWith('FAILED')&&message.trim()!=='FAILED net')end('Game error. '+lastMessage);
     else lastMessage=message;
   },
-  onGameExit(){if(!gameOver)end('Игра завершена')},
-  onAbort(){end('Не удалось запустить игру. Проверьте поддержку WebGL 2 и WebAssembly.')}
+  onGameExit(){if(!gameOver)end('Game ended')},
+  onAbort(){end('The game could not start. Check that your browser supports WebGL 2 and WebAssembly.')}
 };
 </script>
 <script src="input.js"></script>
 <script>
-if(location.protocol==='file:')end('Запустите Play.cmd или откройте игру через HTTP-сервер.');
+if(location.protocol==='file:')end('Run Play.cmd or serve the game over HTTP.');
 else{
   const script=document.createElement('script');
-  script.src='game.js';script.onerror=()=>end('Не удалось загрузить game.js');
+  script.src='game.js';script.onerror=()=>end('Could not load game.js.');
   document.body.appendChild(script);
 }
 </script>

@@ -35,41 +35,41 @@ function refreshInput(){
   controls.querySelector('[data-key=camera]').hidden=split;
   const pause=controls.querySelector('[data-key=pause]');
   icon(pause,online?'exit':'pauseIcon');
-  pause.setAttribute('aria-label',online?'Удерживать для выхода из гонки':'Пауза');
+  pause.setAttribute('aria-label',online?'Hold to leave the race':'Pause');
   pause.classList.toggle('leave',online);
   byId('menuBar').hidden=racing;
   byId('raceBar').hidden=!racing;
   icon(byId('help'),pad?'pad':touch?'finger':'keyboard');
 
   const instruction=pad?[
-    ['Выбор в меню','Стик или крестовина'],['Подтвердить / назад','A / B'],
-    ['Руль','Левый стик'],['Газ / тормоз','RT / LT'],['Турбо / трюк','X / Y'],
-    ['Передача','A'],['Камера / возврат','↑ / View'],['Пауза','Start']
+    ['Menu','Left stick or D-pad'],['Confirm / Back','A / B'],
+    ['Steer','Left stick'],['Gas / Brake','RT / LT'],['Turbo / Stunt','X / Y'],
+    ['Shift gear','A'],['Camera / Reset','D-pad up / View'],['Pause offline','Start']
   ]:touch?[
-    ['Выбор','Касание или стрелки'],['Подтверждение','ОК'],['Поворот','Слева внизу'],
-    ['Газ / тормоз','Педали справа'],['Турбо','Сразу с газом'],['Трюк','У края трамплина'],
-    ['Камера / возврат','Кнопки вверху']
+    ['Menu','Tap or use arrows'],['Confirm','OK'],['Steer','Arrows on the left'],
+    ['Gas / Brake','Pedals on the right'],['Turbo','Also accelerates'],['Stunt','Tap at the ramp edge'],
+    ['Camera / Reset','Top buttons']
   ]:[
-    ['Меню','Стрелки или WASD'],['Подтвердить','Enter или Z'],['Назад','Esc или правая кнопка мыши'],
-    ['Газ / тормоз','W S или ↑ ↓'],['Поворот','A D или ← →'],['Турбо / трюк','Пробел / Shift'],
-    ['Передача','Z'],['Камера / возврат','C / R'],['Пауза','Esc или Enter'],
-    ['Звук / полный экран','M / F']
+    ['Menu','Arrows or WASD'],['Confirm','Enter, Space or Z'],['Back','Esc or right-click'],
+    ['Gas / Brake','W / S or ↑ / ↓'],['Steer','A / D or ← / →'],['Turbo / Stunt','Space / Shift'],
+    ['Shift gear','Z'],['Camera / Reset','C / R'],['Pause offline','Esc or Enter'],
+    ['Mute / Fullscreen','M / F']
   ];
   const tips=[
-    touch?'В меню можно провести пальцем по экрану. Для поворота ведите палец по стрелкам руля.':
-      pad?'Для подсказок клавиатуры нажмите любую стрелку.':'В меню выбирайте пункт левой кнопкой мыши или листайте колёсиком. Инициалы можно набрать на клавиатуре.',
-    'В воздухе газ и тормоз меняют наклон машины, руль управляет разворотом.',
-    'С ручной коробкой переключайте передачу под газом вверх, без газа вниз.',
-    'Для выхода из сетевой гонки удерживайте '+(touch?'кнопку выхода':pad?'Start':'Enter')+' одну секунду.'
+    touch?'Swipe to navigate menus. Slide between the steering arrows to change direction.':
+      pad?'Press an arrow key to see keyboard controls.':'Click a menu item to select it or scroll with the mouse wheel. Type your initials with the keyboard.',
+    'In the air, use gas and brake to tilt the car. Steer to spin.',
+    'In manual mode, press the shift button while holding the gas to shift up. Release the gas first to shift down.',
+    'To leave an online race, hold '+(touch?'the exit button':pad?'Start':'Enter')+' for one second.'
   ];
   byId('instructions').innerHTML='<dl>'+instruction.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('')+'</dl>'+tips.map(t=>'<p>'+t+'</p>').join('');
   let hints;
-  if(pad) hints=driving?[['RT LT','Педали'],['Стик','Руль'],['X','Турбо'],['Y','Трюк'],['Start',online?'Удерживать для выхода':'Пауза']]:
-    [['Стик','Выбор'],['A','ОК'],['B','Назад']];
-  else if(driving) hints=[['W S','Педали'],['A D','Руль'],['Пробел','Турбо'],['Shift','Трюк'],
-                           ...(manual?[['Z','Передача']]:[]),online?['Enter','Удерживать для выхода']:['Esc','Пауза']];
-  else if(enteringName) hints=[['A–Z','Инициалы'],['Backspace','Стереть'],['Enter','ОК'],['Esc','Назад']];
-  else hints=[['↑ ↓ ← →','Выбор'],['Enter','ОК'],['Esc','Назад'],['ЛКМ','Выбрать пункт']];
+  if(pad) hints=driving?[['RT LT','Gas / Brake'],['Stick','Steer'],['X','Turbo'],['Y','Stunt'],['Start',online?'Hold to exit':'Pause']]:
+    [['Stick','Navigate'],['A','OK'],['B','Back']];
+  else if(driving) hints=[['W S','Gas / Brake'],['A D','Steer'],['Space','Turbo'],['Shift','Stunt'],
+                           ...(manual?[['Z','Shift gear']]:[]),online?['Enter','Hold to exit']:['Esc','Pause']];
+  else if(enteringName) hints=[['A–Z','Initials'],['Backspace','Delete'],['Enter','OK'],['Esc','Back']];
+  else hints=[['↑ ↓ ← →','Navigate'],['Enter','OK'],['Esc','Back'],['LMB','Select']];
   const shortcuts=byId(racing?'raceBar':'menuBar');
   shortcuts.innerHTML=hints.map(([codes,label])=>
     '<span>'+codes.split(' ').map(k=>'<kbd>'+k+'</kbd>').join('')+' '+label+'</span>').join('');

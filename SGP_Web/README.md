@@ -1,84 +1,69 @@
-# Stunt GP · Vita Web 01.67
+# Stunt GP for the web
 
-## Запуск
+## Start the game
 
-Распакуйте архив целиком и запустите **Play.cmd**. Потребуется Python 3.11 или новее в PATH. Сервер откроет [игру в браузере](http://127.0.0.1:8768/). Оставьте окно сервера открытым до конца игры. Для остановки нажмите Ctrl+C в этом окне.
+Use a browser with WebAssembly, WebGL 2 and hardware acceleration. Install Python 3.11 or later and make sure `python` is on your `PATH`.
 
-Вручную сервер запускается из каталога с serve.py командой
+If you have a packaged build, extract the entire ZIP. On Windows, run **Play.cmd**. On other systems, run the following command in the folder containing `serve.py`.
 
-    python -B serve.py --open
+```sh
+python -B serve.py --open
+```
 
-Используйте браузер с WebAssembly, WebGL 2 и аппаратным ускорением. При запуске загружается около 62 МиБ. Музыка из комплекта игры подгружается во время игры. Для включения звука нажмите клавишу или коснитесь страницы.
+Open [the local game](http://127.0.0.1:8768/) if the browser does not open automatically. Keep the server running while you play. Press Ctrl+C in the server window to stop it. Press a key or tap the page to enable sound.
 
-## Качество изображения
+## Controls
 
-В верхней панели выберите внутреннее разрешение кадра. Смена разрешения перезапускает игру. Сначала сохраните прогресс. Для повторного запуска в том же разрешении добавьте адрес в закладки.
+Select **Controls** above the game or **Options → Controls** in the game. On a phone in landscape mode, tap the information icon. Hints follow the last device you used.
 
-| Масштаб | Внутреннее разрешение |
-|---|---|
-| [1×](http://127.0.0.1:8768/?scale=1) | 960 × 544, экран Vita |
-| [2×](http://127.0.0.1:8768/) | 1920 × 1088, по умолчанию |
-| [3×](http://127.0.0.1:8768/?scale=3) | 2880 × 1632 |
-| [4×](http://127.0.0.1:8768/?scale=4) | 3840 × 2176 |
+| Action | Keyboard and mouse | Standard gamepad |
+| --- | --- | --- |
+| Navigate menus | Arrow keys, WASD or mouse wheel | Left stick or D-pad |
+| Confirm | Left-click, Enter, Space or Z | A |
+| Back | Right-click or Esc | B |
+| Accelerate / brake | W / S or ↑ / ↓ | RT / LT |
+| Steer | A / D or ← / → | Left stick |
+| Turbo / stunt | Space / Shift | X / Y |
+| Shift gear | Z | A |
+| Change view / reset car | C / R | D-pad up / View |
+| Pause offline | Enter or Esc | Start |
+| Leave a network race | Hold Enter for one second | Hold Start for one second |
 
-Все режимы сохраняют пропорции экрана Vita. В полноэкранном режиме возможны узкие поля. Игра использует широкоформатную камеру, освещение и проекцию на GPU, мип-карты, трилинейную фильтрацию и повышенную точность цвета. Сглаживание MSAA до 4× и анизотропная фильтрация до 16× зависят от браузера и видеокарты. При нехватке видеопамяти или снижении частоты кадров уменьшите масштаб.
+Press **M** to toggle sound and **F** to toggle fullscreen. To choose a car or track with the mouse, click either side of the preview to browse and the center to confirm. Type initials with A–Z, correct them with Backspace and confirm with Enter.
 
-## Управление
+On a touchscreen, tap a menu item or swipe to move the selection. Steer with the arrows on the left and use the pedals on the right. Slide between arrows to change direction. **Turbo** also accelerates. Hold the exit button for one second to leave a network race.
 
-Раскладка и подсказки зависят от последнего использованного устройства. Посмотреть их можно кнопкой «Управление» над игрой или на экране Options → Controls. На телефоне в горизонтальной ориентации справка доступна по значку ⓘ в меню.
+In the air, accelerate or brake to tilt the car and steer to spin. With manual gears, hold the accelerator while shifting to shift up. Release it before shifting to shift down.
 
-### Клавиатура и мышь
+## Display and saves
 
-Левая кнопка мыши выбирает пункт меню. Правая кнопка возвращает назад. Колёсико листает пункты. В меню выбора машины или трассы нажимайте на края окна предпросмотра, чтобы сменить вариант, и на середину, чтобы его подтвердить. На экранах без прямого выбора используйте клавиши или кнопки под игрой.
+The default **2×** resolution is 1920 × 1088. Choose **1×** for better performance or **3×** or **4×** for more detail. Changing resolution restarts the game, so save first.
 
-| Действие | Клавиши |
-|---|---|
-| Навигация в меню | Стрелки или WASD |
-| Подтверждение | Enter, пробел или Z |
-| Назад | Esc |
-| Газ и тормоз | ↑ / ↓ или W / S |
-| Поворот | ← / → или A / D |
-| Турбо и трюк | Пробел и Shift |
-| Камера и возврат на трассу | C и R |
-| Переключение передачи при ручной коробке | Z |
-| Пауза в одиночной гонке | Esc или Enter |
-| Выход из сетевой гонки | Удерживайте Enter одну секунду |
-| Звук и полный экран | M и F |
+The game saves progress and settings in IndexedDB. Return to the same browser profile, protocol, hostname and port to keep your progress. Private windows and clearing site data can discard saves.
 
-Вводите инициалы латинскими буквами. Backspace стирает последнюю букву. После третьей буквы подтвердите имя клавишей Enter.
+## Multiplayer
 
-### Сенсорный экран
+1. On a trusted local network, start one server on the host computer.
 
-Коснитесь нужного пункта или используйте стрелки и ОК. Проведите пальцем в сторону для навигации. В гонке слева находится руль, справа педали, трюк и турбо. Кнопку «Турбо» можно удерживать вместо газа. Чтобы изменить направление, проведите пальцем с одной стрелки на другую. Доступны одновременные нажатия. При вертикальной ориентации кнопки находятся под игрой.
+   ```sh
+   python -B serve.py --bind 0.0.0.0 --port 8768
+   ```
 
-Кнопки с камерой, круговой стрелкой и паузой меняют вид, возвращают машину на трассу и открывают паузу. В сетевой гонке для выхода удерживайте кнопку выхода одну секунду.
+2. Open the host’s address on each device, for example `http://192.168.1.10:8768/`. Replace the example address with the host's LAN address.
+3. Choose **Multi Player → Web Relay**. One player selects **Host** and the others select **Join**. Use the same six-digit room code (`000001`–`999999`). Choose a car and select **Ready**.
 
-### Геймпад
+Keep the game tab visible. Browsers can suspend background tabs. If a player disconnects in a two-player race, the remaining player can finish against a CPU driver. Players cannot rejoin a race in progress.
 
-Для стандартных геймпадов используются обозначения ABXY. Левый стик управляет рулём, RT и LT отвечают за газ и тормоз, X за турбо, Y за трюк, A за переключение передачи. Крестовина вверх меняет камеру, View возвращает машину на трассу. В меню A подтверждает выбор, B возвращает назад. Start ставит игру на паузу, а в сетевой гонке удержание Start одну секунду завершает заезд. Клавиатура и первый геймпад управляют первым игроком.
+The server listens on localhost by default. To accept compatible PSP and Vita clients using **Internet Relay**, add `--udp-port 27317` to the LAN command. The server provides no authentication or encryption.
 
-В воздухе газ и тормоз меняют наклон машины, руль управляет разворотом. На ручной коробке одна кнопка повышает передачу под газом и понижает без газа. В режиме разделённого экрана переключение камеры недоступно.
+## Build from source
 
-Настройки и сохранения лежат в IndexedDB браузера. Каждый адрес сайта, включая порт, использует свой профиль. Данные могут исчезнуть при очистке данных сайта или закрытии приватного окна.
+Use the `Web` branch with Emscripten 6.0.9. On Windows, run `tools/setup-emsdk.ps1` from the repository root or set `EMSDK` to an existing SDK. The build uses the bundled Vita engine sources and `SGP_PSP/relay.py`.
 
-## Мультиплеер
+Copy `wads`, `meshdata`, `game`, `graphics24`, `GAME.CFG`, `detail.cfg` and `language.cfg` from your PC copy of Stunt GP into the repository root. For music, add `sound/Music/` with the original WAV tracks. Run the following command from the repository root.
 
-Для сетевой гонки откройте **Multi Player → Web Relay** на обоих устройствах. Ведущий выбирает Host, второй игрок выбирает Join. Задайте одинаковый шестизначный код комнаты от 000001 до 999999, подключитесь и подтвердите готовность в лобби. Держите окна видимыми. Браузер может приостанавливать игру в фоновой вкладке.
+```sh
+python -B SGP_Web/build.py --package
+```
 
-Если в заезде вдвоём один из игроков отключится, второй продолжит гонку с ботом после тайм-аута. Вернуться в текущий заезд после отключения нельзя.
-
-Обычный запуск разрешает подключения только с этого компьютера. Для игры в доверенной локальной сети запустите один сервер на компьютере ведущего
-
-    python -B serve.py --bind 0.0.0.0 --port 8768
-
-На других устройствах откройте адрес вида http://192.168.1.10:8768/ с фактическим IPv4 сервера. Для совместимого консольного клиента Internet Relay можно добавить параметр --udp-port 27317. Встроенный сервер рассчитан на доверенную сеть, в нём нет аутентификации или TLS. Для одиночной игры можно раздать содержимое site любым HTTP-сервером с типом application/wasm для файлов .wasm и поддержкой запросов Range для музыки. Для сетевой игры нужен совместимый WebSocket на /relay.
-
-## Сборка из исходников
-
-Эта версия использует C++ из SGP_Vita/source и список единиц компиляции Vita. Генератор применяет изменения в build/source. Графический модуль graphics адаптирует отрисовку Vita для WebGL 2, audio подключает микшер к Web Audio, controls подключает устройства ввода и WebSocket.
-
-В рабочем проекте SGP_Web выполните
-
-    python -B build.py --package
-
-Нужны Emscripten из tools/emsdk или EMSDK, соседние SGP_Vita и SGP_PSP/relay.py, а также данные игры в родительской папке по схеме полной Vita-сборки. Сборка проверена с Emscripten 6.0.9. Сайт создаётся в out/site, архив и контрольная сумма SHA-256 в out.
+The build writes the site to `SGP_Web/out/site/` and the ZIP and SHA-256 checksum to `SGP_Web/out/`. The ZIP includes your game data. For local development, run `python -B SGP_Web/serve.py --open` after building.

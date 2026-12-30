@@ -13,8 +13,7 @@ static_assert(CHAR_BIT == 8 && sizeof(std::uint32_t) == 4);
 static_assert(std::endian::native == std::endian::little);
 
 // Private source local, not a source-state member, public scratch or token.
-// Only this one prefix can create/use it. The separately authored test friend
-// inspects this exact implementation; it is not present in production code.
+// Only the music timer prefix can create or use this scratch space.
 class SourceMusicRootScratch final {
     std::array<std::uint8_t, 5> bytes_;
     SourceMusicRootScratch() noexcept {
@@ -51,6 +50,5 @@ class SourceMusicRootScratch final {
         std::shared_ptr<RaceSessionPlatform>, SourceMusicTimerCapsReceiving&);
     friend struct SourceMusicPrefixExecution;
     friend class SourceMusicDriveRootAccess;
-    friend struct SourceMusicRootScratchTestAccess;
 };
 }

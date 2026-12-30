@@ -9,9 +9,6 @@
 #include "gl/vita_render_statistics.hpp"
 #endif
 #include "sgn/source_world_submission.hpp"
-#if defined(SGN_VITA_SPLIT_TEST)
-#include "../../test/race_sweep.hpp"
-#endif
 #include "sgn/host_presentation.hpp"
 #include "sgn/retail_frontend_state.hpp"
 #include "sgn/race_session.hpp"
@@ -1190,9 +1187,6 @@ void submit_source_world_polygons_433f40(SourceWorldSubmissionContext &c)
             } // NEW R19 interp host tag
         }
 #if defined(__VITA__)
-#if defined(SGN_VITA_SPLIT_TEST)
-        vita::race_sweep::polygons(in.state(),in.visible_world_polygons);
-#endif
         if (const auto *pass = vita::gpu_pass)
         {
             auto &stats = vita::render_statistics;

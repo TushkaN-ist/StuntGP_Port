@@ -7,7 +7,6 @@
 #include "sgn/polygon_d3d12.hpp"
 #include "sgn/sdr_gamma.hpp"
 #include <memory>
-#include <functional>
 #include <span>
 #include <string>
 #include <windows.h>
@@ -57,8 +56,7 @@ struct RenderOptions
     // to device support, texture filtering, mipmaps, alpha-to-coverage, FXAA).
     // Applied at construction and, once per draw at a point outside any
     // recording, whenever host_graphics::revision() changes; requested_samples
-    // is then ignored. Default false keeps the exact pre-R23 renderer (tests,
-    // oracles, diagnostics); the game presentation sets it.
+    // is then ignored. Game presentation enables this option.
     bool host_graphics{};
     // NEW HOST (R28b): optional text file of the pipeline states used by earlier runs
     // (read at construction and prewarmed in the background, rewritten at destruction).
@@ -71,16 +69,6 @@ struct RendererHostState
     HRESULT device_status;
     bool targets_ready;
     bool unfenced_submission;
-};
-enum class RenderFailurePoint
-{
-    resize_buffers,
-    target_allocation,
-    polygon_target_allocation,
-    polygon_upload_wait,
-    polygon_frame_signal,
-    polygon_frame_present,
-    polygon_restore_back_signal
 };
 struct GpuDiagnostic
 {
@@ -334,16 +322,9 @@ class Renderer
     // Reads the retained pre-Present copy, never a discarded swap buffer.
     void capture(const std::filesystem::path &path);
     void finish();
-    // Explicit diagnostic injection. Removes only this renderer's D3D device.
-    void remove_device_for_test(bool defer_failure = false);
     void collect_diagnostics();
     void check_health() const;
     const std::vector<GpuDiagnostic> &diagnostics() const;
-    void inject_debug_error_for_test();
-    void inject_failure_for_test(RenderFailurePoint);
-    // One synchronous callback after record/Close and before queue execution.
-    // Requires debug mode; the callback must not reenter this renderer.
-    void before_polygon_submit_for_test(std::function<void()>);
 };
 } // namespace sgn
 #endif // SGN_GL_RUNTIME_SHIM_RENDERER_HPP

@@ -1,23 +1,14 @@
-# StuntGP Port
+# Stunt GP for the web
 
-Выберите платформу командой `git switch Vita`, `git switch PSP` или `git switch Web`. Команды сборки выполняются из корня репозитория.
+[Setup and controls](SGP_Web/README.md) · [Multiplayer](SGP_Web/README.md#multiplayer) · [Build guide](SGP_Web/README.md#build-from-source)
 
-| Ветка | Команда | Что получится |
-|---|---|---|
-| `Vita` | `python -B SGP_Vita/build.py --game-only` | VPK без игровых данных |
-| `PSP` | `python -B SGP_PSP/build.py play` | EBOOT.PBP |
-| `Web` | `python -B SGP_Web/build.py --package` | Локальный сайт и ZIP с игровыми данными |
+The `Web` branch includes the Vita engine sources and the [multiplayer relay](SGP_PSP/relay.py). To build locally, install Python 3.11 or later, set up Emscripten and copy the required files from your PC installation following the build guide.
 
-В каждой ветке есть инструкция в папке соответствующей платформы. Общий сетевой сервер находится в `SGP_PSP/relay.py`. Ветка Web также содержит используемые ею исходники движка в `SGP_Vita/source`. Для сборки Web переключаться на Vita не требуется.
+Run these commands from the repository root to build the site and open it in your browser.
 
-## Инструменты и игровые данные
+```sh
+python -B SGP_Web/build.py --package
+python -B SGP_Web/serve.py --open
+```
 
-Используйте Python 3.11 или новее. Для Vita нужен VitaSDK, для PSP — PSPDEV, для Web — Emscripten. В ветке Web доступен скрипт `tools/setup-emsdk.ps1`. При установленном Emscripten можно задать путь к SDK через `EMSDK`.
-
-Игровые ресурсы, установленные SDK, профили и результаты сборок исключены из Git. Для полной сборки используйте файлы своей установки игры.
-
-- **Vita** принимает путь к корню игры через `python -B SGP_Vita/build.py --retail "C:\Team17\SGP"`. Укажите свой путь к данным.
-- **PSP** для запуска и упаковки ожидает в корне репозитория `wads`, `meshdata` и `sound/Music`. Команда `python -B SGP_PSP/run.py play --build --package` создаёт архив для консоли.
-- **Web** для упаковки использует те же каталоги, а также `game`, `graphics24`, `GAME.CFG`, `detail.cfg` и `language.cfg`. Для проверки подготовки исходников без игровых данных выполните `python -B SGP_Web/build.py --stage`.
-
-Для обычной сборки PSP достаточно файлов ветки PSP. Скриптам обновления движка и таблиц PSP дополнительно нужен каталог `SGP_Vita/source` из ветки Vita.
+The server opens [the game](http://127.0.0.1:8768/) on this computer. The ZIP in `SGP_Web/out/` includes your local game data. Keep it private.
