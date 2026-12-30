@@ -24,14 +24,19 @@ Cell cell_for(sgn::Vec3 centre)
             int(std::floor(centre.z / pitch))};
 }
 
-void append_part(sgn::retail::ModelResource &model, unsigned lod, unsigned part, Buckets &buckets)
+void append_part(sgn::retail::ModelResource &model, unsigned lod, unsigned part, bool start_banner, Buckets &buckets)
 {
     const auto binding = model.part(lod, part);
     if (part && binding.flags != 1) return;
     const auto &t = binding.transform;
     const auto pose = sgn::authored_part_pose(
         {binding.flags, 0, binding.pivot, t.position, t.scale, t.forward, t.up}, model.part_count(lod) > 1);
+    // prepare_animated_track_part puts the plain backing directly on the
+    // printed half. The GU draws both sides, so the backing hides the print.
+    const auto front_count = start_banner ? model.source_attributes(lod,part).size()/2 : 0;
+    unsigned polygon = 0;
     polygons(model,lod,part,[&](Vertex *face,unsigned n,unsigned material,Blend mode) {
+        if (start_banner && polygon++ >= front_count) return;
         sgn::Vec3 centre{};
         for (unsigned j = 0; j < n; ++j) {
             auto &p = face[j];
@@ -87,8 +92,12 @@ void load_track(Session &session, Meshes &out)
     const auto lod = model.source_lod_index(0);
     const auto &textures = model.geometry(lod).textures;
     Buckets buckets;
-    for (unsigned part = 0; part < model.part_count(lod); ++part)
-        append_part(model,lod,part,buckets);
+    const auto &animations = session.state().track_part_animations;
+    for (unsigned part = 0; part < model.part_count(lod); ++part) {
+        const bool start_banner = part && animations && part < animations->records().size() &&
+                                  animations->records()[part].kind == 1;
+        append_part(model,lod,part,start_banner,buckets);
+    }
     if (buckets.empty()) throw sgn::FormatError("empty track GU model");
     out.reserve(out.size()+buckets.size());
     for (const auto &[cell, materials] : buckets) {
