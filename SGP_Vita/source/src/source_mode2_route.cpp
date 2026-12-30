@@ -1,9 +1,6 @@
 #include "sgn/source_mode2_route.hpp"
 #include "sgn/race_session.hpp"
 #include <bit>
-#if defined(SGN_VITA_RACE_SWEEP)
-#include "../../test/race_sweep.hpp"
-#endif
 namespace sgn::retail
 {
 void advance_mode2_44cd70(FrontendState &f, SourcePageFactoryServices &factory, SourceNavigationPageServices &pages,
@@ -66,9 +63,6 @@ void advance_mode2_44cd70(FrontendState &f, SourcePageFactoryServices &factory, 
             word(0x5e3794) = 1;
             return;
         }
-#if defined(SGN_VITA_RACE_SWEEP)
-        ::sgn::vita::race_sweep::select_track(f, ::sgn::vita::race_sweep::requested_track());
-#endif
         // Capture ECX/EDX/EAX before publication or formatting callbacks.
         const auto count = word(0x5e39dc) + 1u;
         const auto config0 = word(0x5e39d4), config1 = word(0x5e39d8);
@@ -124,9 +118,6 @@ void advance_mode2_44cd70(FrontendState &f, SourcePageFactoryServices &factory, 
             } while (remaining != 0);
         }
         calls.prepare_race_43a780(f, 0x61bf50);
-#if defined(SGN_VITA_SPLIT_TEST)
-        ::sgn::vita::race_sweep::split_grid(f);
-#endif
         word(0x5e3794) = 4;
         push(0, 25);
         return;

@@ -549,14 +549,6 @@ HANDLE RendererGL::frame_event() const
     return nullptr; // Vita presents synchronously; the host loop needs no waitable
 #endif
 }
-void RendererGL::remove_device_for_test(bool)
-{
-    throw GraphicsError(0x8000FFFFu, "device removal is a D3D12-only test hook (GL has no lost-device path)");
-}
-void RendererGL::inject_debug_error_for_test()
-{
-    throw GraphicsError(0x8000FFFFu, "debug-layer injection is a D3D12-only test hook");
-}
 RendererGL::~RendererGL() = default;
 
 void RendererGL::resize(unsigned width, unsigned height)

@@ -246,8 +246,6 @@ class RendererGL
     // inside draw/present calls, so a permanently-signaled manual-reset event
     // keeps the host wait loop's semantics (never blocks on frame completion).
     HANDLE frame_event() const;
-    void remove_device_for_test(bool defer_failure = false);
-    void inject_debug_error_for_test();
     bool transient_present_ready() noexcept;
     void require_polygon_texture_owner(const GpuTexture &) const;
     void capture(const std::filesystem::path &path);

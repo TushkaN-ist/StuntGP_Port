@@ -1,31 +1,19 @@
 // PS Vita startup and diagnostic display on the native GXM context.
-#include "sgn/race_application.hpp"
-#include "sgn/vita_audio_output.hpp"
-#include "sgn/assets.hpp"
-#include "sgn/retail_level.hpp"
-#include "sgn/source_application_literals.hpp"
-#include "sgn/clock.hpp"
-#include "sgn/gl/renderer_gl.hpp"
 #include "sgn/gl/vita_overlay.hpp"
 #include "gxm/utilities.hpp"
-#include "vita_race_presenter.hpp"
 #include "vita_game_menu.hpp"
 #include "sgn/vita_vertex_worker.hpp"
-#include "sgn/vita_race_view.hpp"
 #include "sgn/vita_version.h"
 #include <psp2/ctrl.h>
 #include <psp2/power.h>
 #include <psp2/kernel/processmgr.h>
 #include <psp2/kernel/threadmgr.h>
-#include <algorithm>
 #include <array>
-#include <chrono>
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
-#include <typeinfo>
+#include <exception>
 #include <filesystem>
-#include <memory>
 #include <malloc.h>
 #include <new>
 #include <string>
@@ -37,8 +25,6 @@ unsigned int _newlib_heap_size_user = 160u * 1024u * 1024u;
 
 namespace
 {
-using namespace std::chrono;
-
 // Race controls on the physical pad. The application reads a Win32 virtual
 // key array. W/S are race-only bindings so shoulders never navigate menus.
 enum : unsigned char
@@ -80,38 +66,6 @@ extern "C" void sgn_vita_commit_scene_log()
     if (boot_log_file)
         boot_log_file = std::freopen(boot_log_path, "a", boot_log_file);
 }
-
-// Collect the two-second samples in RAM. Six samples cover the starting
-// grid and launch before the first write to the memory card.
-class RaceReportLog
-{
-    std::array<char, 4096> data_{};
-    std::size_t used_{};
-    unsigned samples_{};
-
-public:
-    void append(const char *format, ...) noexcept
-    {
-        va_list args;
-        va_start(args, format);
-        const int length = std::vsnprintf(data_.data() + used_, data_.size() - used_, format, args);
-        va_end(args);
-        if (length < 0 || static_cast<std::size_t>(length) >= data_.size() - used_)
-            return;
-        used_ += static_cast<std::size_t>(length);
-        if (++samples_ == 6)
-            flush();
-    }
-    void flush() noexcept
-    {
-        if (used_ && boot_log_file)
-        {
-            std::fwrite(data_.data(), 1, used_, boot_log_file);
-            boot_log_file = std::freopen(boot_log_path, "a", boot_log_file);
-        }
-        used_ = samples_ = 0;
-    }
-};
 
 extern "C" void sgn_vita_log(const char *fmt, ...)
 {
@@ -288,60 +242,6 @@ std::filesystem::path resolve_retail_root()
     }
     return {};
 }
-std::vector<std::string> race_levels(const std::filesystem::path &root)
-{
-    const sgn::Archive config(sgn::read_file(root / "wads/config.wad"));
-    const auto *entry = config.find("config\\lvscript.cfg");
-    if (!entry)
-        throw sgn::FormatError("level catalog missing from config.wad");
-    const auto bytes = config.data(*entry);
-    auto levels = sgn::retail::discover_level_blocks({reinterpret_cast<const char *>(bytes.data()), bytes.size()});
-    // Only numbered races and challenges have playable level definitions.
-    std::erase_if(levels, [](const std::string &name) {
-        return !(name.starts_with("TRACK") || name.starts_with("CHALL")) || name.size() == 5 ||
-               name.find_first_not_of("0123456789", 5) != std::string::npos;
-    });
-    if (levels.empty())
-        throw sgn::FormatError("level catalog is empty");
-    return levels;
-}
-
-bool choose_race(const std::vector<std::string> &levels, std::size_t &selected, sgn::RaceApplicationOptions &options)
-{
-    stage_text[0] = '\0';
-    // A held button from the previous screen must be released before it can confirm.
-    SceCtrlData pad{};
-    sceCtrlPeekBufferPositive(0, &pad, 1);
-    auto previous = pad.buttons;
-    bool trial = options.mode == sgn::RaceApplicationMode::time_trial;
-    for (;;)
-    {
-        const bool challenge = levels[selected].starts_with("CHALL");
-        const char *mode = challenge ? "CHALLENGE" : trial ? "TIME TRIAL" : "RACE";
-        const char *lines[] = {"SELECT RACE", levels[selected].c_str(), mode, "",
-                               "LEFT / RIGHT  TRACK", "UP / DOWN     MODE", "CROSS  START     CIRCLE  EXIT"};
-        message_screen(0.03f, 0.07f, 0.12f, lines, 7);
-        if (sceCtrlPeekBufferPositive(0, &pad, 1) <= 0)
-            continue;
-        const auto pressed = pad.buttons & ~previous;
-        previous = pad.buttons;
-        if (pressed & SCE_CTRL_CIRCLE)
-            return false;
-        if (pressed & SCE_CTRL_LEFT)
-            selected = (selected + levels.size() - 1) % levels.size();
-        if (pressed & SCE_CTRL_RIGHT)
-            selected = (selected + 1) % levels.size();
-        if (!challenge && (pressed & (SCE_CTRL_UP | SCE_CTRL_DOWN)))
-            trial = !trial;
-        if (pressed & SCE_CTRL_CROSS)
-        {
-            options.level = levels[selected];
-            options.mode = options.level.starts_with("CHALL") ? sgn::RaceApplicationMode::challenge :
-                           trial ? sgn::RaceApplicationMode::time_trial : sgn::RaceApplicationMode::normal_race;
-            return true;
-        }
-    }
-}
 
 // Request game clocks for the race and restore the previous settings on exit.
 struct RaceClock
@@ -355,220 +255,6 @@ struct RaceClock
     {}
     ~RaceClock() { if (changed) set(previous); }
 };
-int play_race(const std::filesystem::path &root, const sgn::RaceApplicationOptions &options)
-{
-    sgn::vita::effects_output.reset();
-    sgn::vita::music_output.reset();
-    sgn::vita::music_queue_waits = 0;
-    const char *mode = options.mode == sgn::RaceApplicationMode::challenge ? "challenge" :
-                       options.mode == sgn::RaceApplicationMode::time_trial ? "time trial" : "normal race";
-    boot_log("vita: level=%s mode=%s\n", options.level.c_str(), mode);
-    boot_log("vita: rendererGL construct\n");
-    std::unique_ptr<sgn::gl::RendererGL> renderer;
-    {
-        // The renderer constructor throws GraphicsError (shader compile and
-        // link failures carry the GLSL info log inside what()). An escaping
-        // exception would terminate the process silently, so the whole
-        // construction stays inside this guarded region.
-        std::string error;
-        try
-        {
-            renderer = std::make_unique<sgn::gl::RendererGL>(reinterpret_cast<void *>(0x1), /*vsync*/ true, &error);
-            if (!*renderer)
-                throw std::runtime_error(error);
-            renderer->resize(960, 544);
-            boot_log("vita: GL %s\n", renderer->version_string().c_str());
-        }
-        catch (const std::exception &failure)
-        {
-            boot_log("vita: renderer construct FAILED: %s\n", failure.what());
-            const char *lines[] = {"RENDERER INIT FAILED", "SEE UX0:/DATA/STUNTGP/BOOT.LOG"};
-            show_failure(lines, 2, failure.what());
-            return 1;
-        }
-    }
-
-    std::unique_ptr<sgn::RaceApplication> application;
-    try
-    {
-        // Desktop --race binds SourceApplicationLiteralData into the session
-        // (main.cpp). Without it the platform stays a source-construction
-        // entry (source_entry=true) and the draw chain would drive the
-        // source branch against an unloaded scene. The literal owner must
-        // outlive the application.
-        static sgn::retail::SourceApplicationLiteralData source_literals;
-        boot_log("vita: RaceApplication construct\n");
-        application = std::make_unique<sgn::RaceApplication>(root, options,
-                                                             reinterpret_cast<HWND>(0x1), *renderer,
-                                                             source_literals);
-    }
-    catch (const std::filesystem::filesystem_error &fe)
-    {
-        boot_log("vita: application boot FS-FAILED: %s | code=%d cat=%s | p1=%s p2=%s\n",
-                 fe.what(), fe.code().value(), fe.code().category().name(),
-                 fe.path1().string().c_str(), fe.path2().string().c_str());
-        const char *lines[] = {"APPLICATION BOOT FS-FAILED", "SEE UX0:/DATA/STUNTGP/BOOT.LOG"};
-        show_failure(lines, 2, fe.what());
-        return 1;
-    }
-    catch (const std::system_error &se)
-    {
-        boot_log("vita: application boot SYS-FAILED: %s | code=%d cat=%s\n",
-                 se.what(), se.code().value(), se.code().category().name());
-        boot_print_backtrace("sys");
-        const char *lines[] = {"APPLICATION BOOT SYS-FAILED", "SEE UX0:/DATA/STUNTGP/BOOT.LOG"};
-        show_failure(lines, 2, se.what());
-        return 1;
-    }
-    catch (const std::exception &failure)
-    {
-        boot_log("vita: application boot FAILED: %s (type=%s)\n", failure.what(), typeid(failure).name());
-        const char *lines[] = {"APPLICATION BOOT FAILED", "SEE UX0:/DATA/STUNTGP/BOOT.LOG"};
-        show_failure(lines, 2, failure.what());
-        return 1;
-    }
-    boot_log("vita: application booted, entering loop\n");
-
-    sgn::gl::VitaRacePresenter presenter(*renderer);
-    boot_log("vita: render worker %s\n", presenter.enabled() ? "active" : "synchronous");
-    sgn::TickClock clock;
-    const auto race_time = [] { return microseconds(sceKernelGetProcessTimeWide()); };
-    const auto loading_finished = race_time();
-    auto previous = loading_finished - milliseconds(17);
-    bool first_frame = true;
-    SceCtrlData pad{};
-    PadInput input{};
-    microseconds tick_time{}, draw_time{};
-    auto report_start = previous;
-    auto report_ticks = application->ticks();
-    RaceReportLog report_log;
-    sgn::vita::RaceViewWindow views;
-    const auto initial_presents = presenter.present_count();
-    auto report_presents = initial_presents;
-    for (;;)
-    {
-        try
-        {
-            const auto now = race_time();
-            auto elapsed = duration_cast<nanoseconds>(now - previous);
-            previous = now;
-            // Keep time owed by active frames, including frames longer than
-            // TickClock's 250 ms admission window. Discard time spent asleep.
-            if (elapsed >= seconds(5))
-            {
-                clock.suspend();
-                presenter.sample_worker();
-                views = {};
-                tick_time = draw_time = microseconds{};
-                report_start = now;
-                report_ticks = application->ticks();
-                report_presents = presenter.present_count();
-                continue;
-            }
-            unsigned due = 0;
-            while (elapsed.count() > 0)
-            {
-                const auto slice = std::min(elapsed, duration_cast<nanoseconds>(milliseconds(250)));
-                due += clock.advance(slice, [](std::uint64_t) {});
-                elapsed -= slice;
-            }
-            if (!due)
-            {
-                sceKernelDelayThread(1000);
-                continue;
-            }
-            const auto tick_begin = race_time();
-            bool render_frame = false;
-            for (unsigned step = 0; step < due; ++step)
-            {
-                poll_pad(pad, input);
-                render_frame = step + 1 == due && presenter.can_submit();
-                sgn::vita::RaceViewWindow::begin(application->ticks() + 1, render_frame);
-                application->tick(input.keys, input.reset, false, *renderer, render_frame);
-                if (application->exit_requested() || application->menu_requested())
-                    break;
-            }
-            if (application->exit_requested() || application->menu_requested())
-                break;
-            const auto draw_begin = race_time();
-            tick_time += draw_begin - tick_begin;
-            if (render_frame && application->ready_to_draw())
-            {
-                application->draw(*renderer, 96.f, true, clock.alpha());
-                views.record();
-            }
-            const auto end = race_time();
-            if (first_frame)
-            {
-                // Initial material uploads and the first GPU frame are level loading.
-                // Start the countdown clock when the first image reaches the display.
-                presenter.wait();
-                report_ticks = application->ticks();
-                report_presents = presenter.present_count();
-                presenter.sample_worker();
-                views = {};
-                previous = report_start = race_time();
-                tick_time = draw_time = microseconds{};
-                if (report_presents != initial_presents)
-                {
-                    first_frame = false;
-                    boot_log("vita: first race frame after %.0f ms\n",
-                             duration<double, std::milli>(report_start - loading_finished).count());
-                }
-                continue;
-            }
-            draw_time += end - draw_begin;
-            if (end - report_start >= seconds(2))
-            {
-                const auto worker = presenter.sample_worker();
-                const auto measured = end;
-                const double seconds_elapsed = duration<double>(measured - report_start).count();
-                const auto ticks = application->ticks();
-                const auto presents = presenter.present_count();
-                const auto &effects = sgn::vita::effects_output;
-                const auto &music = sgn::vita::music_output;
-                report_log.append("vita-race: %.1f fps, %.1f ticks/s, tick=%llu detail=%u/100\n"
-                                  "vita-frame: tick=%.2f ms/step, submit=%.2f ms/frame, worker=%.2f ms/frame\n"
-                                  "vita-pacing: intervals=%u over_34ms=%u max=%.2f ms\n"
-                                  "vita-view: frames=%u avg_world_polygons=%.1f peak_world_polygons=%u view_tick=%llu camera_forward=(%.3f,%.3f,%.3f) peak_detail=%u/100\n"
-                                  "vita-audio: effects blocks=%u late=%u errors=%u, music blocks=%u late=%u errors=%u read_waits=%u\n",
-                                  (presents - report_presents) / seconds_elapsed,
-                                  (ticks - report_ticks) / seconds_elapsed, static_cast<unsigned long long>(ticks), application->render_detail(),
-                                  duration<double, std::milli>(tick_time).count() / std::max<decltype(ticks)>(1, ticks - report_ticks),
-                                  duration<double, std::milli>(draw_time).count() / std::max<decltype(presents)>(1, presents - report_presents),
-                                  worker.average_ms, worker.intervals, worker.over_34ms, worker.max_gap_us / 1000.0,
-                                  views.frames, views.frames ? double(views.total) / views.frames : 0.0,
-                                  views.peak.polygons, static_cast<unsigned long long>(views.peak.tick),
-                                  views.peak.forward[0], views.peak.forward[1], views.peak.forward[2], views.peak.detail,
-                                  effects.blocks.load(), effects.late.load(), effects.errors.load(),
-                                  music.blocks.load(), music.late.load(), music.errors.load(), sgn::vita::music_queue_waits.load());
-                tick_time = draw_time = microseconds{};
-                views = {};
-                report_start = measured;
-                report_presents = presents;
-                report_ticks = ticks;
-            }
-        }
-        catch (const std::exception &frame_failure)
-        {
-            presenter.wait();
-            report_log.flush();
-            boot_log("vita frame exception: %s (type=%s)\n", frame_failure.what(), typeid(frame_failure).name());
-            boot_print_backtrace("frame");
-            const char *lines[] = {"FRAME ERROR", "SEE UX0:/DATA/STUNTGP/BOOT.LOG"};
-            show_failure(lines, 2, frame_failure.what());
-            return 1;
-        }
-    }
-    // The application must release before the GL context dies (source surface
-    // roles and material banks borrow the renderer).
-    presenter.wait();
-    report_log.flush();
-    boot_log("vita: shutdown\n");
-    application.reset();
-    renderer.reset();
-    return 0;
-}
 
 } // namespace
 
@@ -611,7 +297,7 @@ int run_game(SceSize, void *)
             "COPY THE GAME FILES TO",
             "UX0:/DATA/STUNTGP/RETAIL",
             "(WADS MESHDATA GAME GRAPHICS24",
-            " BMP AND CFG FILES)",
+            " AND THE THREE CFG FILES)",
             "",
             "CROSS: RETRY   START: EXIT",
         };
@@ -648,18 +334,8 @@ int run_game(SceSize, void *)
     int result = 0;
     try
     {
-#if defined(SGN_VITA_RACE_DIAGNOSTICS)
-        const auto levels = race_levels(root);
-        std::size_t selected = 0;
-        sgn::RaceApplicationOptions options;
-        if (!overlay)
-            return play_race(root, options);
-        while (choose_race(levels, selected, options))
-            play_race(root, options); // errors are displayed before returning to selection
-#else
         sgn::vita::VertexWorker vertex_worker;
         result = sgn::vita::run_game_menu(root);
-#endif
     }
     catch (const std::exception &failure)
     {

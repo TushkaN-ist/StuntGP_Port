@@ -1,8 +1,6 @@
 """Forward Stunt GP two-to-six-player race datagrams. Python 3, no dependencies.
 
 python -B relay.py --bind 127.0.0.1 --port 27317 --room 123456
-python -B relay.py --drop-every 7 --lag-ms 25
-python -B relay.py --lag-ms 75 --jitter-ms 35 --drop-every 15 --drop-burst 3
 
 The default listener is local. For a private Internet game use an explicit
 IPv4 bind address and allow the UDP port for the participating players.
@@ -11,9 +9,7 @@ Room numbers and session IDs separate races. They do not authenticate users.
 import argparse
 from collections import deque
 from dataclasses import dataclass, field
-import heapq
 import ipaddress
-import random
 import select
 import socket
 import struct
@@ -40,7 +36,6 @@ class Seat:
     sequence: int = 0
     announced: bool = False
     offers: set = field(default_factory=set)
-    sent: dict = field(default_factory=dict)
     finished: bool = False
 
 
@@ -86,18 +81,12 @@ class Room:
 
 
 class Relay:
-    def __init__(self, send, room=None, drop_every=0, lag_ms=0, jitter_ms=0, drop_burst=1):
+    def __init__(self, send, room=None):
         self.send = send
         self.only = room
-        self.drop_every = drop_every
-        self.drop_burst = drop_burst
-        self.lag = lag_ms / 1000.0
-        self.jitter = jitter_ms / 1000.0
-        self.random = random.Random(0)
         self.rooms = {}
         self.addresses = {}
-        self.queue = []
-        self.serial = 0
+        self.queue = deque()
         self.rates = {}
         self.reset = 0
         self.forwarded = self.dropped = 0
@@ -112,8 +101,6 @@ class Relay:
         del self.addresses[guest.address]
         if guest.announced:
             room.departed.append(sender)  # ignore an old discovery after LEAVE
-        for seat in room.seats.values():
-            seat.sent.pop(sender, None)
 
     def deliver(self, data, address):
         try:
@@ -137,11 +124,10 @@ class Relay:
                             self.remove_guest(room, sender)
                 if room.expired(now):
                     self.close(number)
-        while self.queue and self.queue[0][0] <= now:
-            _, _, number, room, sender, target, recipient, data, final = heapq.heappop(self.queue)
+        while self.queue:
+            number, room, sender, target, recipient, data, final = self.queue.popleft()
             if self.rooms.get(number) is room and room.seats.get(target) is recipient:
-                # Jitter can leave pre-takeover uploads and old host grids
-                # queued, even after a retired address has joined another room.
+                # Ignore queued packets from a driver replaced by a bot.
                 if room.bots and (sender not in room.active() or
                                   (sender == room.host and data[27] != room.bots)):
                     continue
@@ -149,7 +135,7 @@ class Relay:
                     # Permit reuse only after the final packet for this
                     # host/guest pair leaves the queue in either direction.
                     room.notified.add(sender if target == room.host else target)
-        return min(.25, self.queue[0][0]-now) if self.queue else .25
+        return .25
 
     def receive(self, data, address, now):
         if not HEADER.size <= len(data) <= MAX_PACKET:
@@ -333,26 +319,14 @@ class Relay:
         last_leave = kind == LEAVE and (side == 0 or
                                         (room.locked and room.driving and len(room.active()) == 2))
         if last_leave and not room.closing:
-            room.closing = now + self.lag + self.jitter + 1
+            room.closing = now + 1
         final = last_leave or (side == 0 and kind == FINISH and flags & CONFIRMED)
         targets = [room.host] if side else room.active()
         for recipient in targets:
             if recipient == sender:
                 continue
-            # Count losses per link. A global counter dropping every fifth
-            # packet would permanently starve one of five guests.
-            count = seat.sent[recipient] = seat.sent.get(recipient, 0) + 1
-            if self.drop_every and count >= self.drop_every and count % self.drop_every < self.drop_burst:
-                self.dropped += 1
-                continue
-            # Reordering is intentional when jitter exceeds a send interval.
-            # The serial preserves FIFO order when delivery times are equal.
-            delay = self.lag
-            if self.jitter:
-                delay = max(0, delay+self.random.uniform(-self.jitter, self.jitter))
-            self.serial += 1
-            heapq.heappush(self.queue, (now+delay, self.serial, number, room, sender,
-                                        recipient, room.seats[recipient], data, final))
+            self.queue.append((number, room, sender, recipient,
+                               room.seats[recipient], data, final))
         if kind == LEAVE and side and not room.locked:
             self.remove_guest(room, sender)
 
@@ -375,24 +349,14 @@ def main():
     p.add_argument("--bind", type=ipaddress.IPv4Address, default="127.0.0.1")
     p.add_argument("--port", type=int, default=27317)
     p.add_argument("--room", type=int, help="Accept only this room (1..999999)")
-    p.add_argument("--drop-every", type=int, default=0, help="Discard every Nth packet in each direction")
-    p.add_argument("--drop-burst", type=int, default=1, help="Consecutive drops starting at every Nth packet")
-    p.add_argument("--lag-ms", type=int, default=0, help="One-way delay, 0..1000 ms")
-    p.add_argument("--jitter-ms", type=int, default=0, help="Uniform delay variation +/- J ms, floored at zero")
     args = p.parse_args()
     if not 1024 <= args.port <= 55535 or (args.room is not None and not 1 <= args.room <= 999999):
         p.error("Use a PSP port from 1024 to 55535 and room from 1 to 999999")
-    if not 0 <= args.lag_ms <= 1000 or not 0 <= args.jitter_ms <= 1000:
-        p.error("Use lag and jitter from 0 to 1000 ms")
-    if not 1 <= args.drop_burst <= (args.drop_every or 1):
-        p.error("Use a nonnegative drop interval and a burst length between 1 and that interval")
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         sock.bind((str(args.bind), args.port))
         sock.setblocking(False)
-        service = Relay(sock.sendto, args.room, args.drop_every, args.lag_ms, args.jitter_ms, args.drop_burst)
-        print(f"SGPN v4 UDP {args.bind}:{args.port} room={args.room or 'any'} "
-              f"lag_ms={args.lag_ms} jitter_ms={args.jitter_ms} "
-              f"drop_every={args.drop_every} drop_burst={args.drop_burst}", flush=True)
+        service = Relay(sock.sendto, args.room)
+        print(f"SGPN v4 UDP {args.bind}:{args.port} room={args.room or 'any'}", flush=True)
         try:
             serve(sock, service)
         except KeyboardInterrupt:

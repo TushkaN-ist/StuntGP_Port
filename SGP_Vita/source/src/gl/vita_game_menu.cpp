@@ -21,9 +21,6 @@
 #include <psp2/kernel/processmgr.h>
 #include <psp2/kernel/threadmgr.h>
 #include <malloc.h>
-#if defined(SGN_VITA_RACE_SWEEP)
-#include "../../../test/race_sweep.hpp"
-#endif
 
 extern "C" void sgn_vita_log(const char *, ...);
 extern "C" void sgn_vita_commit_scene_log();
@@ -157,9 +154,6 @@ public:
       : core_(core), renderer_(renderer) {}
   void finish_rendering() { presenter_.reset(); }
   bool peek_removed() override {
-#if defined(SGN_VITA_RACE_SWEEP)
-    ::sgn::vita::race_sweep::advance(core_.frontend().world());
-#endif
     const auto &world = core_.frontend().world();
     const auto presents = gl::VitaRacePresenter::present_count();
     if (previous_scene_ != world.scene_mode) {

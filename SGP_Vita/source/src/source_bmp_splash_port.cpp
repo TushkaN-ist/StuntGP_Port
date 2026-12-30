@@ -4,8 +4,7 @@
 // FSUBR st(0),st(1) (sum - trunc(sum) = the fractional remainder, sign kept);
 // FSTP [dst]. The C path: trunc via C cast (the full int64 domain like FISTP),
 // then double subtract. y: FLD phase; FMUL pi; FSIN; FMUL amplitude;
-// FSUBR 240.0f; FSTP — the fsin-дивергенция class (oracle over the real
-// phase domain).
+// FSUBR 240.0f; FSTP. The x87 FSIN result can differ from std::sin.
 #include <bit>
 #include <cstdint>
 #include <cmath>

@@ -8,9 +8,6 @@
 #include "sgn/spline_resolution.hpp"
 #include <bit>
 #include <cmath>
-#if defined(SGN_VITA_RACE_SWEEP)
-#include "../../test/race_sweep.hpp"
-#endif
 
 namespace sgn::retail
 {
@@ -272,11 +269,7 @@ void ai_automatic_tick(const TrackSplineSource &set, std::span<AiAutomaticVehicl
         if (!player)
             throw FormatError("ordinary player AI requires the original prestart inputs");
         update_player_start_throttle(cars, static_cast<unsigned>(self), *player); // 408074
-#if defined(SGN_VITA_RACE_SWEEP)
-        if (p.upgrade_active == 0 && !::sgn::vita::race_sweep::drive_player(p))
-#else
         if (p.upgrade_active == 0)
-#endif
             return; // 408079..408087, ordinary player return
         if (!rival)
             throw FormatError("ordinary rival AI requires its source world bindings");

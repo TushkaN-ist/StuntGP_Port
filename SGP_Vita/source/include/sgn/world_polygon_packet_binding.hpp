@@ -198,7 +198,7 @@ class WorldPolygonPacketPointer
 
       public:
         explicit SourceRun(WorldPolygonPacketPointer &pointer) noexcept : pointer_(pointer) {}
-#if defined(__VITA__) || defined(SGN_TEST_VITA_PACKETS)
+#if defined(__VITA__)
         // The owner check remains mandatory. A short run goes through
         // source_word so that the original first failing access is preserved.
         std::span<std::array<std::uint32_t, 5>> native_records(std::size_t count)
