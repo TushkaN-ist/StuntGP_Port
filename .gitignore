@@ -1,4 +1,4 @@
-# Локальные инструменты и результаты сборки
+# Local tools and build output
 /tools/emsdk/
 /SGP_PSP/.tools/
 /SGP_PSP/out/
@@ -10,7 +10,7 @@ __pycache__/
 *.pyc
 *.log
 
-# Данные игры и профиль игрока
+# Game data and player profile
 /wads/
 /meshdata/
 /graphics24/
@@ -23,7 +23,7 @@ __pycache__/
 /*.CFG
 /*.ini
 
-# Локальные настройки
+# Local settings
 /.vs/
 /.vscode/
 /.idea/

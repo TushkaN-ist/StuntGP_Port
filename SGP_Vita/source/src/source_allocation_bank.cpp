@@ -198,7 +198,7 @@ std::uint32_t SourceAllocationBank::release_42e980(const SourceAllocationRef &re
         words_.persistent_bytes -= reserved;
     else
         words_.ordinary_bytes -= reserved;        // 42E9BA..9CA precedes external free.
-#if (defined(__VITA__) || defined(SGN_TEST_VITA_PACKETS)) && !SGN_SOURCE_PROVENANCE
+#if defined(__VITA__) && !SGN_SOURCE_PROVENANCE
     if (packet_cache_) packet_cache_->invalidate();
 #endif
     std::free(reinterpret_cast<void *>(row.raw)); // 42E9D0..9D4,462F9E CRT boundary.

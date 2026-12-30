@@ -29,12 +29,14 @@ def transform(path: str, text: str) -> str:
 
     elif path == "src/vehicle_ai_automatic.cpp":
         # The PSP decides which seats need AI after initializing the drivers.
-        text = _replace_block(
-            text, "#if defined(SGN_VITA_RACE_SWEEP)", "namespace sgn::retail",
-            # A null hook preserves the original controller selection.
-            'bool (*psp_race_use_ai)(const void *, unsigned, bool) noexcept = nullptr;\n\n')
-        text = _replace_block(
-            text, "#if defined(SGN_VITA_RACE_SWEEP)", "            return; // 408079",
+        namespace = "\nnamespace sgn::retail\n"
+        condition = "        if (p.upgrade_active == 0)\n"
+        if text.count(namespace) != 1 or text.count(condition) != 1:
+            raise ValueError("Check PSP AI selection after Vita refresh")
+        # A null hook preserves the original controller selection.
+        text = text.replace(namespace,
+            "bool (*psp_race_use_ai)(const void *, unsigned, bool) noexcept = nullptr;\n" + namespace)
+        text = text.replace(condition,
             "        if (psp_race_use_ai ? !psp_race_use_ai(&p, unsigned(self), p.upgrade_active != 0)\n"
             "                            : p.upgrade_active == 0)\n")
 

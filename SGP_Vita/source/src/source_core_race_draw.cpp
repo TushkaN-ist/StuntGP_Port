@@ -1,8 +1,5 @@
 #include "source_view_dispatch.hpp"
 #include "sgn/source_core_race_draw.hpp"
-#if defined(SGN_VITA_SPLIT_TEST)
-#include "../../test/race_sweep.hpp"
-#endif
 #include "sgn/host_profiler.hpp"
 #if defined(__VITA__)
 #include "gl/vita_render_statistics.hpp"
@@ -274,14 +271,7 @@ std::uint32_t draw_source_core_views_442640(SourceCoreRaceDrawContext &c)
     W count = 0;
     const auto view = [&](std::int32_t selector) {
         select_viewport(s.viewport, selector); // 424C30
-#if defined(SGN_VITA_SPLIT_TEST)
-        const unsigned i=s.controls.current;
-        const unsigned stamp=s.polygon_frame.frame_stamp;
-        const auto kind=draw_source_core_view_4425d0(c);
-        ::sgn::vita::race_sweep::camera(s,i,kind==SourceCoreRaceViewKind::normal,stamp);
-#else
         (void)draw_source_core_view_4425d0(c);
-#endif
         ++count;
     };
     const auto split = s.split_setting; // 442640, capture ONCE; unsigned >4 runs suffix
@@ -289,9 +279,6 @@ std::uint32_t draw_source_core_views_442640(SourceCoreRaceDrawContext &c)
     detail::VehicleFrameScope vehicle_frame(split);
 #endif
     detail::draw_player_views(split,s.controls.current,view);
-#if defined(SGN_VITA_SPLIT_TEST)
-    ::sgn::vita::race_sweep::end_views(s);
-#endif
     select_viewport(s.viewport, 1);               // 442765, even after split0
     contact::player::restore_primary(s.controls); // 44276A ->402580
     s.selected_hud = current(s, 0x44276f);        // 44276F..442779, canonical current+210 identity

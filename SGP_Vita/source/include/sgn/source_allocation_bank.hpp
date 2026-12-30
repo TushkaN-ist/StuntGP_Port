@@ -147,7 +147,7 @@ class SourceAllocationBank final
     std::vector<SourceAddressLocation> address_tokens_;
     // Buckets hold one-based indices, not the externally issued tokens.
     std::vector<std::uint32_t> address_index_;
-#if (defined(__VITA__) || defined(SGN_TEST_VITA_PACKETS)) && !SGN_SOURCE_PROVENANCE
+#if defined(__VITA__) && !SGN_SOURCE_PROVENANCE
     // Clip and emission revisit the same PMD headers and corner lists across
     // views. Cache the checked extent, never the contents. Payload addresses
     // survive token-table reallocations. Every actual free drops these spans
@@ -267,7 +267,7 @@ class SourceAllocationBank final
     // Borrow bytes from the decoded address through the end of its live allocation.
     std::span<const std::uint8_t> address_bytes(std::uint32_t token) const &;
     std::span<const std::uint8_t> address_bytes(std::uint32_t token) const && = delete;
-#if (defined(__VITA__) || defined(SGN_TEST_VITA_PACKETS)) && !SGN_SOURCE_PROVENANCE
+#if defined(__VITA__) && !SGN_SOURCE_PROVENANCE
     // A synchronous owner-thread pass may use the reader while holding
     // the level lease. The cache belongs to the bank, never to the renderer.
     class PacketReader

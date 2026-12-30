@@ -1,52 +1,45 @@
-# Stunt GP Classic для PS Vita · 01.67
+# Stunt GP Classic for PS Vita and PlayStation TV
 
-Это нативная ARMv7-сборка на C++23. Имена, типы и структура функций восстановлены лишь частично. Часть логики по-прежнему обращается к полям через числовые адреса оригинала.
+## Install version 1.67
 
-## Установка и управление
+1. Download `StuntGP-Vita-v1.67.vpk` from the [release page](https://github.com/TushkaN-ist/StuntGP_Port/releases/tag/v1.67) and install it with VitaShell. This package uses application ID `SGNP00042` and requires data from your own PC copy of Stunt GP.
+2. Create `ux0:/data/StuntGP/retail/`. Copy the folders `wads`, `meshdata`, `game` and `graphics24`, plus `GAME.CFG`, `detail.cfg` and `language.cfg`, directly into it. For example, the boot archive should be at `ux0:/data/StuntGP/retail/wads/boot.wad`.
+3. For music, copy your WAV tracks to `sound/Music/` inside the `retail` folder.
+4. The first launch needs the SceShaccCg shader compiler. If the module is not already loaded, the game looks for `libshacccg.suprx` in `ur0:/data/` or `ur0:/data/external/`.
 
-| Файл в out/Vita167 | ID | Данные |
-|---|---|---|
-| SGP_Vita_full.vpk | SGNP00041 | Содержит игровые ресурсы. Для первого запуска удобнее этот пакет. |
-| SGP_Vita_game.vpk | SGNP00042 | Требует каталог ux0:/data/StuntGP/retail либо ux0:/data/StuntGP/data/retail с пользовательскими данными игры. |
+When updating, keep `ux0:/data/StuntGP/` for saves, settings and the shader cache. If your game data is already in `ux0:/data/StuntGP/data/retail/`, leave it there.
 
-При первой компиляции шейдеров нужен SceShaccCg. Если он не загружен, игра ищет libshacccg.suprx в ur0:/data/ и ur0:/data/external/. Кэш шейдеров хранится в ux0:/data/StuntGP/sgn-gxm.bin. При несовпадении версии, исходных текстов или контрольной суммы игра компилирует программы заново. Зависимости системы и прошивка в комплект не входят. Пакеты используют общий с предыдущими версиями каталог ux0:/data/StuntGP для сохранений, журнала boot.log и настроек. Существующий settings/stuntgp-new-graphics.cfg имеет приоритет над исходным режимом 4∶3. Разрешение дисплея составляет 960×544. Параметры 640×480 в GAME.CFG задают базовую раскладку интерфейса.
+## Controls
 
-В меню используйте крестовину или левый стик, × подтверждает, ○ возвращает назад. В гонке R отвечает за газ, L за тормоз, □ за турбо, △ за трюк, Start за паузу.
-
-## Сетевая гонка в 01.67
-
-В сетевой игре работают те же экраны выбора машины и трассы, что и в одиночной игре. Влево и вправо меняют машину, вверх и вниз переключают классы. На экране трасс ведущий выбирает число кругов и параметры соперников. Сначала подключитесь к комнате. Кнопка **Vehicle** доступна каждому, **Track** только ведущему. Когда все подключившиеся нажали **Ready** и в комнате хотя бы двое, начинается загрузка. До этого готовность можно отменить. Опоздавшие могут дождаться повторного открытия комнаты или перейти в другую.
-
-Откройте **Multi Player**. Для игры с PSP или другой Vita выберите **Ad Hoc** (SGPN v5), **Internet Direct** или **Internet Relay** (SGPN v4). Один игрок создаёт комнату с ролью **Host**, остальные выбирают **Join**. Используйте один код комнаты. Для выхода из сетевой гонки удерживайте Start одну секунду. Если в гонке Ad Hoc после выхода ведущего остаются хотя бы два игрока, роль ведущего переходит к следующему участнику, а машину выбывшего ведёт ИИ. Если выбывает гость, его заменяет ИИ во всех трёх режимах. Если из двух игроков отключается любой, второй продолжает гонку с ботом на своей консоли. Для Relay нужен также обновлённый сервер. Локальная игра с несколькими контроллерами по-прежнему доступна в **Split Screen**.
-
-[Настройка сети, версии PSP, запуск ретранслятора и проверка совместимости](NETWORK.md)
-
-## Сборка
-
-В Windows нужны Python 3.11 или новее и VitaSDK с поддержкой C++23, mathneon, SceGxm и SceShaccCg_stub_weak. В PowerShell из каталога SGP_Vita выполните
-
-~~~powershell
-$env:VITASDK = 'C:\vitasdk\vitasdk'
-python -B build.py --clean -j 4 --retail 'C:\Team17\SGP'
-~~~
-
-Каталог с данными по умолчанию расположен уровнем выше SGP_Vita. Для сборки без данных добавьте --game-only. При нехватке памяти укажите -j 2. Повторный запуск без --clean использует зависимости компилятора. После замены SDK выполните чистую сборку. Опция --individual отключает объединение модулей в группы.
-
-Манифест source/manifest/vita_race.ninja определяет список файлов и параметры компилятора. arm_build.py компилирует 701 уникальный файл .cpp с отключённым слиянием операций с плавающей точкой и настройками Cortex-A9. grouped.py объединяет совместимые файлы для ускорения компиляции. Для сборки используются исходные тексты и библиотеки VitaSDK. Эмулятор и прошивка для компиляции не требуются.
-
-build.py проверяет CRC пакетов, исполняемый файл и байты всех добавленных игровых данных. В копии GAME.CFG меняются путь к данным, включение заставок, разрешение и глубина цвета. Исходный файл на ПК остаётся прежним. python -B export_source.py собирает архив исходных текстов.
-
-## Устройство программы
-
-| Подсистема | Файлы в source/src |
+| Action | Button |
 |---|---|
-| Вход, часы, управление, вывод кадра | gl/main_vita.cpp, vita_menu_clock.cpp, vita_menu_input.cpp, gl/vita_game_menu.cpp |
-| Заставки и маршруты меню | retail_loading_presentation.cpp, source_main_menu_children.cpp |
-| Выбор участников, сетка, турниры | source_multiplayer_race.hpp, source_multiplayer_exhibition.cpp, source_multiplayer_tournament.cpp |
-| WAD, работа с конфигурацией | assets.cpp, source_boot_config.cpp, source_boot_config_files.cpp |
-| Машины и таймер | vehicle.cpp, retail_frontend_clock.cpp, retail_tick_clock.cpp |
-| Подготовка остальных пяти машин к старту | source_vehicle_clone.cpp |
-| Буферы Vita и вывод геометрии | gl/vita_draw_list.hpp, source_world_submission.cpp, polygon_device_context.cpp, gl/polygon_gl.cpp |
-| Вершины, материалы и атлас | vita_vertex_packet.hpp, source_vehicle_pmd.hpp, gl/material_gl.cpp, gl/vita_race_atlas.hpp |
-| Смена сцен и таблицы адресов | source_allocation_bank.cpp, source_application_core.cpp |
-| Устройство, шейдеры, сборка кадра | gl/gl_context_vita.cpp, gl/gl_api.cpp, gl/renderer_gl.cpp, gl/gxm/ |
+| Navigate menus or steer | D-pad or left stick |
+| Confirm / Back | Cross / Circle |
+| Accelerate / Brake | R / L (R1 / L1 on an external controller) |
+| Turbo | Square |
+| Perform a stunt | Triangle |
+| Pause offline | Start |
+| Leave a network race | Hold Start for one second |
+
+Open **Multi Player** for [network races with PSP and Vita players](NETWORK.md). To play on one system with extra controllers, choose **Split Screen**.
+
+## Build from source
+
+On Windows, use Python 3.11 or later and a VitaSDK toolchain with C++23, mathneon, SceGxm and the SceShaccCg weak stub. Run these commands in PowerShell from `SGP_Vita`, adjusting the SDK path if needed.
+
+```powershell
+$env:VITASDK = 'C:\vitasdk\vitasdk'
+python -B build.py --game-only -j 4
+```
+
+The build produces `out/Vita167/SGP_Vita_game.vpk`, the same package type as the release. To also build `SGP_Vita_full.vpk` (`SGNP00041`) with your own game data, run the following command with the path to your PC installation.
+
+```powershell
+python -B build.py --retail 'C:\Games\StuntGP' -j 4
+```
+
+Without `--retail`, the full build reads game data from the parent of `SGP_Vita`. It adjusts the packaged copy of `GAME.CFG` and leaves the original intact.
+
+Builds are incremental by default. Use `--clean` after changing the SDK, `-j 2` to reduce memory use or `--individual` to compile each source separately. The source lists live in `source/manifest/`.
+
+Run `python -B export_source.py` to create `out/Vita167/SGP_Vita_Source.zip` with the source, build scripts, documentation and relay server.

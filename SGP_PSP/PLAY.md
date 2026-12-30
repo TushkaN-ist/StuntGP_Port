@@ -1,39 +1,42 @@
-# Гонка на PSP
+# Playing Stunt GP on PSP
 
-В меню одиночной игры доступны пять режимов. На новом профиле открыты 8 из 20 машин и 11 из 24 гоночных трасс. Для трюков есть отдельная арена Stunt Bowl. Сборка использует 333 МГц по умолчанию.
+[Installation](README.md) · [Multiplayer](NETWORK.md)
 
-[Запуск и установка](README.md) · [Сетевая игра](NETWORK.md)
+## Driving
 
-## Управление
+| Action | PSP control |
+| --- | --- |
+| Accelerate | R |
+| Brake or reverse | L |
+| Steer | ← / → or the analog stick |
+| Turbo | □ |
+| Stunt or tight turn | △ |
+| Lock the rear wheels | △ + L |
+| Shift gear | × |
+| Reset the car on the track | Select |
+| Change camera after GO | ↑ |
+| Pause or resume in single player | Start or ○ |
 
-Нажмите **Start** или **×** на заставке. В **Catalogue** кнопки ↑ / ↓ или L / R меняют категорию, ← / → листают коробки. В **Options → Initials** выберите символ стрелками, нажмите **×** для ввода, **□** для удаления, **Start** для сохранения или **○** для отмены. Инициалы состоят максимум из трёх символов. Для [сетевого заезда](NETWORK.md) выберите **Multi Player**. Ведущий выбирает **Host** и лимит игроков в строке **Max Players** от 2 до 6, включая себя. Остальные выбирают **Join**. Для сетевого режима установите одну версию игры на все PSP. При использовании ретранслятора обновите [relay.py](relay.py). Укажите одинаковые способ связи и код комнаты. Нажмите **Start** для входа в комнату. Выберите машину, дождитесь друзей и нажмите **Ready**. Ведущий также выбирает трассу.
+Hold △ while steering for a tighter turn. For a skid, release R while moving forward and press △ + L. For a stunt, press △ just before takeoff and hold it in the air. If you held △ through the turn, release it and press it again before the jump.
 
-Выберите **Single Player**. Для чемпионата откройте **Championship**, выберите слот, спонсора и машину по бюджету. Для отдельной гонки выберите **Exhibition**. При прокрутке появляются только доступные машины и трассы. В **Catalogue** закрытые позиции отмечены знаком вопроса. Стрелки переключают пункты меню. Кнопка **×** или **Start** подтверждает выбор, **○** возвращает на шаг назад. На экране слотов **×** продолжает сезон, а **□** предлагает начать новый в занятом слоте с подтверждением.
+While paused, use ↑ / ↓ and × to choose an action. Press △ to restart or Select to leave the race. In multiplayer, hold Start for one second to leave. In PPSSPP, check the emulator’s control mappings for keyboard bindings.
 
-В **Exhibition** выберите машину и трассу. На экране **Select Track** клавиши ← / → меняют трассу. Стрелками ↑ / ↓ выберите длину (3, 5 или 9 кругов), сложность или число соперников (0–5). Нажимайте **×** для смены значения. Чтобы начать гонку, выберите **Race** и нажмите **×**.
+## Menus
 
-В **Championship → Modify Vehicle** кнопки ↑ / ↓ меняют тип детали, ← / → выбирают коробку. **Price New** показывает цену, **Trade In** — сколько вернут за старую деталь, **Cash Balance** — остаток после обмена. Кнопка **×** устанавливает деталь и сохраняет покупку. Кнопка **○** закрывает мастерскую.
+Press Start or × at the title screen. Use the D-pad to move, × to confirm and ○ to go back.
 
-В **Time Trial** после зачётного круга продолжайте улучшать время. Чтобы завершить попытку, выйдите через паузу. При улучшении личного рекорда игра сохраняет нового призрака.
+- **Options → Initials** — enter up to three characters with ×. Press □ to delete, Start to save or ○ to cancel.
+- **Catalogue** — use ↑ / ↓ or L / R to change categories and ← / → to browse. Locked items appear as question marks.
+- **Options** — if the game slows down, set **Frame Rate** to **30 FPS** and **Car Detail** to **Low**. A **Speed** reading of 100% in the pause menu means the simulation is running at full speed.
 
-В PPSSPP раскладка клавиатуры зависит от профиля эмулятора. В таблице приведён пример раскладки для Windows.
+## Single Player
 
-| Действие | PSP | Клавиатура |
-| --- | --- | --- |
-| Газ | R | W |
-| Тормоз и задний ход | L | Q |
-| Поворот | ← / → или стик | ← / → или J / L |
-| Турбо | □ | A |
-| Трюк или быстрый поворот | △ | S |
-| Блокировка задних колёс при торможении | △ + L | S + Q |
-| Переключение передачи | × | Z |
-| Вернуть машину на трассу | Select | V |
-| Сменить вид после GO | ↑ | ↑ |
-| Пауза или продолжение | Start или ○ | Пробел или X |
+| Mode | How to play |
+| --- | --- |
+| Arcade | Pick a car and choose your route at each fork. At the continue prompt, press □ to start a new run. |
+| Exhibition | On **Select Track**, use ← / → to pick a track. Select a setting with ↑ / ↓ and press × to change the distance (3, 5 or 9 laps), difficulty or opponents (0–5). Select **Race** to start. |
+| Time Trial | Keep lapping to improve your best time. A new personal best saves a ghost. Leave through the pause menu. |
+| Stunt Challenge | Score 60,000 points in 90 seconds at Stunt Bowl. Land your tricks to earn points. |
+| Championship | Choose a slot, sponsor and car within your budget. Press × on an occupied slot to continue or □ to replace the season after confirmation. |
 
-В повороте удерживайте **△** и рулите. Эффект нарастает за полсекунды игрового времени. Для заноса при движении вперёд отпустите газ и нажмите **△ + L**. Для трюка нажмите **△** незадолго до отрыва от трамплина. Если уже держите кнопку после поворота, отпустите её и нажмите заново.
-
-На паузе выберите **Resume**, **Restart** или **Quit Race** стрелками ↑ / ↓ и нажмите ×. Сохранились быстрые кнопки **△** для перезапуска и **Select** для возврата в меню. После финиша камера продолжает движение. **×**, **○** или **Start** позволяют пропустить показ и перейти дальше. В Exhibition после таблицы снова открывается выбор трассы. Игра автоматически записывает прогресс.
-
-
-На PSP при замедлениях откройте **Options → Frame Rate → 30 FPS** и вернитесь кнопкой ○. Параметр **Car Detail → Low** снижает детализацию машин соперников, если модель это поддерживает. Показание 100% на индикаторе **Speed** означает нормальный ход гонки при любой частоте изображения.
+In **Championship → Modify Vehicle**, use ↑ / ↓ to choose a part type and ← / → to browse parts. **Cash Balance** shows how much you will have left after the trade. Press × to buy and install the part or ○ to leave.

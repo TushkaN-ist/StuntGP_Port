@@ -1,67 +1,42 @@
-# Stunt GP для PS Vita 01.67 и PSP
+# Stunt GP multiplayer on PS Vita and PSP
 
-В **Multi Player** доступны гонки Exhibition по сети с одной камерой и одним водителем на устройство. Можно собрать от двух до шести участников, включая ведущего. Свободные места можно отдать соперникам под управлением компьютера. Сезоны и разблокировки остаются в одиночной игре. Для игры на одной Vita с дополнительными контроллерами выберите **Split Screen**.
+**Multi Player** supports Exhibition races for 2–6 people, with one driver per system. Use the [version 1.67 packages](https://github.com/TushkaN-ist/StuntGP_Port/releases/tag/v1.67) on all consoles. For local play on one Vita or PlayStation TV with extra controllers, choose **Split Screen**.
 
-## Установка
+## Choose a connection
 
-На Vita установите тот же вариант, которым пользовались раньше. Полный `SGP_Vita_full.vpk` (SGNP00041) содержит данные игры. Пакету `SGP_Vita_game.vpk` (SGNP00042) нужны данные в `ux0:/data/StuntGP/retail` либо в `ux0:/data/StuntGP/data/retail`. Сохранения и настройки обеих версий находятся в `ux0:/data/StuntGP`.
+All players must select the same mode, six-digit room code and port. The defaults are `000001` and `27317`.
 
-Для Ad Hoc обновите все консоли до **SGPN v5**. На Vita и Vita TV установите 01.67, на PSP замените `PSP/GAME/SGPPLAY/EBOOT.PBP` файлом из `SGP_PSP/out/play`. Включите Wi-Fi на Vita и WLAN на PSP. Internet Direct и Internet Relay по-прежнему используют SGPN v4. Для замены выбывших игроков обновите все консоли, а для Relay также обновите сервер `relay.py`.
-
-## Если из двух игроков один отключился
-
-В Ad Hoc, Internet Direct и Internet Relay оставшийся игрок продолжает заезд на своей консоли, независимо от того, кто был ведущим. При выходе через Start соперника заменяет бот сразу после получения сообщения, при потере связи обычно через 2,5 секунды. Он стартует с последней известной позиции и сохраняет пройденные круги. Консоль также принимает управление всеми стартовыми ботами и завершает гонку локально. Подтверждение от ушедшего игрока не требуется.
-
-В журнале оставшейся консоли ищите `NET solo`. С этого момента сетевые счётчики не меняются. После финиша игрока машина под управлением ИИ участвует в общем зачёте. Если она ещё не пересекла финиш, в таблице будет DNF.
-
-## Замена гостя ботом
-
-Когда гость выходит во время гонки, ведущий передаёт его машину ИИ. Это работает в Ad Hoc, Direct и Relay. Ведущий и остальные гости сохраняют свои номера. В итогах **CPU2** означает, что машиной P2 управлял бот. Он участвует в общем зачёте. Финиша и подтверждения от ушедшего игрока ждать не нужно.
-
-На трёх устройствах начните гонку без стартовых ботов и удерживайте Start на P2 одну секунду. P1 остаётся ведущим, P3 продолжает гонку, а ИИ ведёт машину P2. При аварийном отключении ведущий обычно ждёт 2,5 секунды после последнего пакета. В журналах у P1 и P3 ожидается `NET migration` с `leader=1 bots=02`. Сверьте таблицу результатов и строку `verified=1`.
-
-## Смена ведущего в Ad Hoc
-
-Для проверки запустите гонку на трёх устройствах с нулём соперников ИИ. Сначала подключите P2, затем P3. Когда все машины поедут, удерживайте Start на P1 в течение секунды. P2 должен стать ведущим и принять управление машиной P1 через ИИ. При обрыве связи без команды выхода игра ждёт 2,5 секунды. В итогах машина P1 помечена CPU1. Сравните места и время у обоих оставшихся игроков.
-
-Смена работает во время гонки, пока остаются минимум два человека. Ведущим становится игрок с наименьшим оставшимся номером. Номера, машины, круги и уже зарегистрированные финиши сохраняются. Механизм не применяется в комнате, при загрузке, во время подтверждения итогов и в интернет-режимах.
-
-В журналах ищите `NET migration` и `verified=1`. На физических устройствах эта функция ещё не проверена.
-
-## Создание гонки
-
-1. Откройте **Multi Player**. Выберите один способ связи и общий код комнаты, например `000001`. Для первого заезда можно оставить порт `27317`.
-2. Ведущий выбирает **Host** и задаёт **Max Players** от 2 до 6. Это вместимость комнаты вместе с ведущим. Остальные выбирают **Join**. Откройте комнату через **Create Room**, затем подключитесь с других консолей через **Join Room**. На PSP можно нажать **Start**.
-3. В комнате каждый выбирает себе машину через **Vehicle**. Ведущий дополнительно выбирает трассу и дистанцию через **Track**. Для соперников ИИ доступны места, оставшиеся после вычета **Max Players** из шести. Чтобы играть вдвоём с четырьмя ботами, задайте **Max Players = 2** и добавьте четырёх соперников на экране трассы.
-4. Нажмите **Ready**. Повторное нажатие снимает готовность до начала загрузки. Изменение трассы или правил сбрасывает готовность у всех. Если кто-то покинул комнату до старта, остальные могут продолжать подготовку.
-5. Загрузка начинается автоматически, когда в комнате есть хотя бы два игрока и все подключившиеся, включая ведущего, готовы. Если ждёте друзей, оставьте одного участника без **Ready**. Незанятые места закрываются на время гонки.
-
-Если комната заполнена или заезд уже идёт, оставьте поиск включённым. Игра повторит подключение автоматически, когда освободится место или ведущий снова откроет комнату с тем же кодом. Для выбора другой комнаты нажмите ○ и смените код или адрес. Списка публичных серверов нет.
-
-В меню используйте вверх и вниз для выбора строки, влево и вправо для изменения значения. Для ввода IP, порта или кода нажмите ×. Выбирайте цифру влево и вправо, меняйте её вверх и вниз. × подтверждает, ○ отменяет. Нули слева разрешены. Настройки сети Vita действуют до выхода из игры.
-
-## Варианты подключения
-
-| Режим | Настройка |
+| Mode | Setup |
 |---|---|
-| **Ad Hoc** | Для консолей рядом. Укажите одинаковые комнату и порт. На Vita подтвердите системный диалог. Для проверки оставьте канал Ad Hoc в автоматическом режиме или выберите один канал. |
-| **Internet Direct** | В одной сети гости вводят IPv4 ведущего, который виден у него в лобби. Через интернет потребуется доступный извне IPv4 и пересылка входящего UDP на порт ведущей консоли. |
-| **Internet Relay** | Все участники, в том числе ведущий, указывают IPv4 и порт одного сервера с `relay.py`. Достаточно исходящей связи с ним, поэтому этот режим подходит для сетей за NAT. |
+| **Ad Hoc** (SGPN v5) | For nearby devices, enable Wi-Fi on Vita and WLAN on PSP. Accept the system prompt on Vita. Use automatic channel selection or the same Ad Hoc channel on all devices. |
+| **Internet Direct** (SGPN v4) | On a LAN, guests enter the host's IPv4 address shown in the lobby. For remote guests, forward the UDP port to the host console and give guests the public IPv4 address. |
+| **Internet Relay** (SGPN v4) | Everyone, including the host, enters the same relay server's IPv4 address and UDP port. This works when players cannot forward ports on their own networks. |
 
-Для обоих интернет-режимов подключите Vita к Wi-Fi в системных настройках. На PSP выберите номер сохранённого профиля. Код комнаты и UDP-порт должны совпадать у всех участников. Для ретранслятора нужен Python 3 и доступный участникам UDP-порт. На компьютере с адресом `192.168.1.50` можно запустить личную комнату командой
+For either internet mode, connect the Vita to Wi-Fi in system settings or select a saved network profile on PSP.
+
+## Start a race
+
+1. Open **Multi Player** and choose the connection mode. On Vita, press Cross to edit an address, port or room code. Select a digit with Left or Right and change it with Up or Down. Press Cross to confirm or Circle to cancel.
+2. One player selects **Host**, sets **Max Players** and chooses **Create Room**. Everyone else selects **Join** and **Join Room**.
+3. Choose a car under **Vehicle**. The host sets the circuit, laps and AI opponents under **Track**. The grid has six slots. For two people and four AI opponents, set **Max Players** to **2**.
+4. Select **Ready**. Loading starts as soon as at least two people are present and everyone in the room is ready. To wait for friends, leave one player unready. Changing the track or race rules resets everyone's ready status.
+
+If a room is full or a race has started, leave the search running to retry automatically. On Vita, press Circle to change rooms.
+
+## Finishing and disconnects
+
+Hold **Start** for one second to leave a race. When a guest disconnects, the AI takes over their car. If only one player remains, they can finish locally against the AI in any mode, even if the host left.
+
+If the host leaves an **Ad Hoc** race with at least two other drivers still connected, the player with the lowest remaining number becomes the host. This handover only works during a race.
+
+After the first finish, the remaining drivers have up to 60 seconds to finish. On the Vita results screen, press Cross to return to the room or Circle to choose another connection.
+
+## Run a relay
+
+Use Python 3 on a computer that can receive UDP traffic from the players. From the directory containing `relay.py`, run the command below. In the repository, the script is in `SGP_PSP/`. In Vita build output and standalone source archives, it sits beside this guide.
 
 ```powershell
-python -B ../SGP_PSP/relay.py --bind 192.168.1.50 --port 27317 --room 123456
+python -B relay.py --bind 192.168.1.50 --port 27317 --room 123456
 ```
 
-В отдельном архиве Vita сервер лежит рядом с этим файлом. Для запуска из этого каталога замените `../SGP_PSP/relay.py` на `relay.py`.
-
-Замените адрес на IPv4 интерфейса своего сервера. Для подключения через интернет используйте его внешний адрес на консолях. При запуске без `--bind` сервер слушает только `127.0.0.1` для локальных тестов. Доступ к порту желательно ограничить участниками игры. Код комнаты служит для разделения заездов и не проверяет личность игроков.
-
-## Что передаётся по сети
-
-Каждая консоль рассчитывает физику своей машины. Ведущий дополнительно рассчитывает ботов, пересылает состояние всех машин и подтверждает итоговое время и места. Расчёт идёт с шагом 1/60 секунды, отправка обычно раз в два шага. При задержках игра использует последние известные скорости для прогноза на срок до 200 мс. Возможны видимые поправки при столкновениях и восстановлении. Для первого запуска оставьте **Smoothing = 4**.
-
-После первого финиша остаётся до 60 секунд на завершение гонки. Если все игроки закончили, результаты появляются раньше. × на Vita повторно открывает комнату или подключается к ней, ○ возвращает к выбору подключения. При разрыве связи проверьте `ux0:/data/StuntGP/boot.log` и `PSP/GAME/SGPPLAY/bench.log`. Полезны строки `NET open`, `NET ready`, `NET match`, `NET stop`, `STATE` и `NET tick`.
-
-На Vita для Ad Hoc выбран режим [PSP_ADHOC_CONN из VitaSDK](https://docs.vitasdk.org/group__SceNetCheckDialogUser.html) с PDP, кодом игры `SGPP00001` и группой `STUNTGP`. Для проверки радиосвязи нужны физические PSP и Vita. [PPSSPP реализует Ad Hoc через IP](https://www.ppsspp.org/docs/development/adhoc/overview/).
+Replace `192.168.1.50` with the server's local IPv4 address. Players outside the LAN need the server's reachable public address. Without `--bind`, the relay accepts only local connections. Restrict access to the players you trust. Room codes separate races but do not authenticate players.
