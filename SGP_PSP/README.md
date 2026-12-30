@@ -1,31 +1,41 @@
-# Stunt GP для PSP
+# Stunt GP for PSP
 
-[Управление и режимы](PLAY.md) · [Сетевая игра](NETWORK.md)
+[Controls and game modes](PLAY.md) · [Multiplayer](NETWORK.md)
 
-## Запуск в PPSSPP
+## Install on PSP
 
-Откройте [Play.cmd](Play.cmd). При первом запуске скрипт собирает `out/play/EBOOT.PBP`, копирует игру и ресурсы на отдельную карту памяти `out/memstick-play` и открывает PPSSPP. При следующих запусках используется существующий EBOOT. После правок в исходниках запустите `python -B run.py play --build`.
+1. Download [the PSP ZIP](https://github.com/TushkaN-ist/StuntGP_Port/releases/download/v1.67/StuntGP-PSP-v1.67.zip) and extract it to the root of your Memory Stick. The game expects `ms0:/PSP/GAME/SGPPLAY/EBOOT.PBP`.
+2. If the ZIP contains only the executable, create a `retail` folder next to `EBOOT.PBP`. Copy the `wads` and `meshdata` folders from your PC copy of Stunt GP into it. For example, you should have `retail/wads/sfx.wad`.
+3. For music, copy your WAV tracks to `retail/sound/Music/`. Keep the original filenames.
+4. Launch **Stunt GP** from the **Game** menu.
 
-По умолчанию используется `.tools/PPSSPP/PPSSPPWindows64.exe`. Другой исполняемый файл можно указать ключом `--emulator` с полным путём.
+When updating, replace `EBOOT.PBP` and keep your `retail` folder. Back up `PSP/SAVEDATA/SGPPSP01` to preserve progress and ghosts.
 
-## Сборка и установка на консоль
+## Build from source
 
-Выполняйте команды в каталоге `SGP_PSP`. Нужны Python 3 и PSPDEV с поддержкой C++23. В Windows [common.py](common.py) подключает локальную установку `.tools/pspdev`. В других окружениях укажите пути к PSPDEV и PSPSDK и добавьте утилиты PSPDEV в PATH.
+Run commands in `SGP_PSP` with Python 3.11 or later and a C++23-capable PSPDEV toolchain. On Windows, [common.py](common.py) detects `.tools/pspdev`. For a system installation, set `PSPDEV` and `PSPSDK` and add the toolchain binaries to `PATH`.
 
-```powershell
-python -B build.py play --clean -j 5
-python -B run.py play --package
+```sh
+python -B build.py play -j 5
 ```
 
-Первая команда заново компилирует игру. Для обычной инкрементальной сборки опустите `--clean`. Сборка проверяет графику XMB внутри EBOOT и записывает SHA-256 в `out/play/SHA256.txt`.
+This produces `out/play/EBOOT.PBP` and `out/play/SHA256.txt` without requiring game data. Add `--clean` for a full rebuild. The build enables all four optimizations by default. To select a subset, use `--kernels` followed by one or more of `ai`, `contact`, `angles` and `tick`.
 
-Вторая команда создаёт `out/play/SGPPLAY.zip` и проверяет целостность архива. Для упаковки и запуска нужны файлы из соседних каталогов `../wads`, `../meshdata` и `../sound/Music`. В архив входят WAD, модели PMD, 14 музыкальных дорожек, EBOOT и `mhz.txt` с частотой 333 МГц. Для упаковки без запуска эмулятор не требуется.
+## Package the game or run PPSSPP
 
-Распакуйте архив в корень Memory Stick. Сохраните путь `PSP/GAME/SGPPLAY/EBOOT.PBP` и каталог `retail` рядом с ним. Сохранения и личные призраки находятся в `PSP/SAVEDATA/SGPPSP01` на той же карте памяти. При обновлении оставьте их на месте. Для резервной копии сохраните папку целиком. В PPSSPP она находится внутри `out/memstick-play`.
+Both commands below require `../wads/`, `../meshdata/` and all 14 music files in `../sound/Music/` (`Track2.wav` through `Track12.wav` and `Track21.wav` through `Track23.wav`).
 
-## Исходники
+| Command | Result |
+| --- | --- |
+| `python -B run.py play --build --package` | Rebuilds the game and creates `out/play/SGPPLAY.zip` with your game data. |
+| `python -B run.py play --build` | Rebuilds the game and launches PPSSPP using `out/memstick-play` as its Memory Stick. |
 
-- [src/main.cpp](src/main.cpp) управляет игровым циклом и выводом кадров. Каталог [play](play) содержит меню, управление, звук, прогресс и сетевую игру. [gu](gu) отвечает за рендеринг через PSP GU.
-- [source](source) содержит локальную копию движка. Обычная сборка использует [список исходников](race/sources.txt), [группы компиляции](race/groups.txt) и [генератор вычислений одинарной точности](race/fp32.py). По умолчанию включены оптимизации `ai`, `contact`, `angles` и `tick`. Для выборочного включения перечислите имена после `--kernels`.
-- Для обновления локальной копии движка из `../SGP_Vita/source` выполните `python -B import_vita.py`. Эта команда перезаписывает выбранные исходники и [заголовки](race/headers.txt). При появлении новых зависимостей добавьте их в соответствующий список. Изменения адаптера храните в [import_vita.py](import_vita.py) и [race/patch.py](race/patch.py).
-- Команда `python -B play/catalog.py` обновляет каталог и таблицы прогресса из исходников Vita и архивов WAD. Команда `node xmb/export.mjs` обновляет иконку и фон XMB из WAD и требует Node.js 22 или новее. Готовые таблицы и изображения уже находятся в исходниках.
+On Windows, [Play.cmd](Play.cmd) builds the executable if missing and reuses it on later runs. It expects `.tools/PPSSPP/PPSSPPWindows64.exe`. To use another emulator path, pass `--emulator` and the full path to `run.py`. Keep `out/memstick-play` when cleaning build files.
+
+## Refresh generated files
+
+The [engine sources](source), tables and XMB artwork are included. Only run these commands when updating them.
+
+- `python -B import_vita.py` overwrites the [sources](race/sources.txt) and [headers](race/headers.txt) selected from `../SGP_Vita/source`. Keep PSP adaptations in [import_vita.py](import_vita.py) and [race/patch.py](race/patch.py).
+- `python -B play/catalog.py` regenerates the catalogue and progression tables from the Vita source tree and WAD files.
+- `node xmb/export.mjs` regenerates the icon and background from WAD files using Node.js 22 or later.

@@ -109,7 +109,7 @@ struct RemoteControl
         anchor = "r.geometry = contact::decode_track_collision(r.pmd);"
         text = text.replace(anchor, anchor+"\n    contact::prepare_static_contact_faces(r.geometry);")
         # The playable frontend supplies the real grid and garage settings
-        # before the stock loader binds resources. Benchmarks leave it null.
+        # before the stock loader binds resources.
         text = text.replace("namespace sgn::retail\n",
                             "void (*psp_race_grid)(sgn::retail::RaceSessionState &) = nullptr;\n\n"
                             "namespace sgn::retail\n", 1)
